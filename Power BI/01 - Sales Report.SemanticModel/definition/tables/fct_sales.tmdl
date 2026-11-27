@@ -1,0 +1,162 @@
+table fct_sales
+	lineageTag: 919ba90b-292a-4790-b177-7544082c5fcd
+
+	column row_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c790ef32-5c94-42ab-ab9d-46f3fe3b9438
+		summarizeBy: sum
+		sourceColumn: row_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 329a9a60-48a1-4bb0-913e-c976f9e489c3
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_customer
+		dataType: int64
+		formatString: 0
+		lineageTag: 66a8b1c3-7b8f-437a-bb11-2db3bcf9a0f8
+		summarizeBy: none
+		sourceColumn: sk_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_product
+		dataType: int64
+		formatString: 0
+		lineageTag: 22ab087c-8ba2-49f7-8090-9bc13b73d225
+		summarizeBy: none
+		sourceColumn: sk_product
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_location
+		dataType: int64
+		formatString: 0
+		lineageTag: c5b6e041-400e-4c27-a123-f54ae861ed7e
+		summarizeBy: none
+		sourceColumn: sk_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_order_date
+		dataType: int64
+		formatString: 0
+		lineageTag: ae9052d8-3f51-4004-a79e-06a927c06f66
+		summarizeBy: none
+		sourceColumn: sk_order_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_ship_date
+		dataType: int64
+		formatString: 0
+		lineageTag: f9c0bbfa-6067-43ce-a047-b72a2b2b6820
+		summarizeBy: sum
+		sourceColumn: sk_ship_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column ship_mode
+		dataType: string
+		lineageTag: a98a7b28-33ea-4e65-ba90-0abf9264efd3
+		summarizeBy: none
+		sourceColumn: ship_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a2d1975-88cf-495b-9181-183e1185e3a9
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales
+		dataType: double
+		lineageTag: f6132a69-5f9e-496e-9280-c48ebd363a81
+		summarizeBy: sum
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount
+		dataType: double
+		lineageTag: f0aad32a-1f74-4fee-9c99-57a95edb29e6
+		summarizeBy: sum
+		sourceColumn: discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit
+		dataType: double
+		lineageTag: 9dd139c1-6ec2-4361-958a-436dc35c64ae
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_with_discount
+		dataType: double
+		lineageTag: 1598c34d-b7ea-4fe3-98e3-b4ed5ae2cbcc
+		summarizeBy: sum
+		sourceColumn: sales_with_discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit_margin
+		dataType: double
+		lineageTag: 26fea8d6-885f-4f41-926b-6c2a97a8c014
+		summarizeBy: sum
+		sourceColumn: profit_margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_discount_anomaly
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4b8d7fc8-04f2-4cf5-b399-9df3ad44327d
+		summarizeBy: none
+		sourceColumn: is_discount_anomaly
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b0238e6f-8d82-4661-b9f6-d629235ba507
+		summarizeBy: none
+		sourceColumn: load_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_sales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("64vzk65xt5oezmzkfxer3euvh4-snmvovnktxkufok7kmdcwkwzba.datawarehouse.fabric.microsoft.com"),
+				    DW_Sales = Source{[Name="DW_Sales"]}[Data],
+				    gold_fct_sales = DW_Sales{[Schema="gold",Item="fct_sales"]}[Data]
+				in
+				    gold_fct_sales
+
+	annotation PBI_ResultType = Table
+

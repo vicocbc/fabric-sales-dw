@@ -1,0 +1,245 @@
+{
+    "properties":  {
+                       "activities":  [
+                                          {
+                                              "name":  "df_load_bronze",
+                                              "type":  "RefreshDataflow",
+                                              "dependsOn":  [
+
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "typeProperties":  {
+                                                                     "workspaceId":  "59159579-b29b-4108-94c7-fe4c9536f3f8",
+                                                                     "dataflowId":  "5abd6e53-66a7-472a-b6ab-7a1148afe5eb",
+                                                                     "notifyOption":  "NoNotification",
+                                                                     "dataflowType":  "DataflowFabric"
+                                                                 }
+                                          },
+                                          {
+                                              "name":  "proc_load_silver",
+                                              "type":  "SqlServerStoredProcedure",
+                                              "dependsOn":  [
+                                                                {
+                                                                    "activity":  "df_load_bronze",
+                                                                    "dependencyConditions":  [
+                                                                                                 "Succeeded"
+                                                                                             ]
+                                                                }
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "typeProperties":  {
+                                                                     "storedProcedureName":  "[silver].[usp_load_sales]"
+                                                                 },
+                                              "linkedService":  {
+                                                                    "name":  "DW_Sales",
+                                                                    "properties":  {
+                                                                                       "annotations":  [
+
+                                                                                                       ],
+                                                                                       "type":  "DataWarehouse",
+                                                                                       "typeProperties":  {
+                                                                                                              "endpoint":  "64vzk65xt5oezmzkfxer3euvh4-pgkrkwm3wieedfgh7zgjknxt7a.datawarehouse.fabric.microsoft.com",
+                                                                                                              "artifactId":  "928a630f-c644-45da-892c-247bc800e820",
+                                                                                                              "workspaceId":  "59159579-b29b-4108-94c7-fe4c9536f3f8"
+                                                                                                          }
+                                                                                   }
+                                                                }
+                                          },
+                                          {
+                                              "name":  "proc_gold_customer",
+                                              "type":  "SqlServerStoredProcedure",
+                                              "dependsOn":  [
+                                                                {
+                                                                    "activity":  "proc_load_silver",
+                                                                    "dependencyConditions":  [
+                                                                                                 "Succeeded"
+                                                                                             ]
+                                                                }
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "typeProperties":  {
+                                                                     "storedProcedureName":  "[gold].[usp_load_dim_customer]"
+                                                                 },
+                                              "linkedService":  {
+                                                                    "name":  "DW_Sales",
+                                                                    "properties":  {
+                                                                                       "annotations":  [
+
+                                                                                                       ],
+                                                                                       "type":  "DataWarehouse",
+                                                                                       "typeProperties":  {
+                                                                                                              "endpoint":  "64vzk65xt5oezmzkfxer3euvh4-pgkrkwm3wieedfgh7zgjknxt7a.datawarehouse.fabric.microsoft.com",
+                                                                                                              "artifactId":  "928a630f-c644-45da-892c-247bc800e820",
+                                                                                                              "workspaceId":  "59159579-b29b-4108-94c7-fe4c9536f3f8"
+                                                                                                          }
+                                                                                   }
+                                                                }
+                                          },
+                                          {
+                                              "name":  "proc_gold_product",
+                                              "type":  "SqlServerStoredProcedure",
+                                              "dependsOn":  [
+                                                                {
+                                                                    "activity":  "proc_gold_customer",
+                                                                    "dependencyConditions":  [
+                                                                                                 "Succeeded"
+                                                                                             ]
+                                                                }
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "typeProperties":  {
+                                                                     "storedProcedureName":  "[gold].[usp_load_dim_product]"
+                                                                 },
+                                              "linkedService":  {
+                                                                    "name":  "DW_Sales",
+                                                                    "properties":  {
+                                                                                       "annotations":  [
+
+                                                                                                       ],
+                                                                                       "type":  "DataWarehouse",
+                                                                                       "typeProperties":  {
+                                                                                                              "endpoint":  "64vzk65xt5oezmzkfxer3euvh4-pgkrkwm3wieedfgh7zgjknxt7a.datawarehouse.fabric.microsoft.com",
+                                                                                                              "artifactId":  "928a630f-c644-45da-892c-247bc800e820",
+                                                                                                              "workspaceId":  "59159579-b29b-4108-94c7-fe4c9536f3f8"
+                                                                                                          }
+                                                                                   }
+                                                                }
+                                          },
+                                          {
+                                              "name":  "proc_gold_location",
+                                              "type":  "SqlServerStoredProcedure",
+                                              "dependsOn":  [
+                                                                {
+                                                                    "activity":  "proc_gold_product",
+                                                                    "dependencyConditions":  [
+                                                                                                 "Succeeded"
+                                                                                             ]
+                                                                }
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "typeProperties":  {
+                                                                     "storedProcedureName":  "[gold].[usp_load_dim_location]"
+                                                                 },
+                                              "linkedService":  {
+                                                                    "name":  "DW_Sales",
+                                                                    "properties":  {
+                                                                                       "annotations":  [
+
+                                                                                                       ],
+                                                                                       "type":  "DataWarehouse",
+                                                                                       "typeProperties":  {
+                                                                                                              "endpoint":  "64vzk65xt5oezmzkfxer3euvh4-pgkrkwm3wieedfgh7zgjknxt7a.datawarehouse.fabric.microsoft.com",
+                                                                                                              "artifactId":  "928a630f-c644-45da-892c-247bc800e820",
+                                                                                                              "workspaceId":  "59159579-b29b-4108-94c7-fe4c9536f3f8"
+                                                                                                          }
+                                                                                   }
+                                                                }
+                                          },
+                                          {
+                                              "name":  "proc_gold_date",
+                                              "type":  "SqlServerStoredProcedure",
+                                              "dependsOn":  [
+                                                                {
+                                                                    "activity":  "proc_gold_location",
+                                                                    "dependencyConditions":  [
+                                                                                                 "Succeeded"
+                                                                                             ]
+                                                                }
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "typeProperties":  {
+                                                                     "storedProcedureName":  "[gold].[usp_load_dim_date]"
+                                                                 },
+                                              "linkedService":  {
+                                                                    "name":  "DW_Sales",
+                                                                    "properties":  {
+                                                                                       "annotations":  [
+
+                                                                                                       ],
+                                                                                       "type":  "DataWarehouse",
+                                                                                       "typeProperties":  {
+                                                                                                              "endpoint":  "64vzk65xt5oezmzkfxer3euvh4-pgkrkwm3wieedfgh7zgjknxt7a.datawarehouse.fabric.microsoft.com",
+                                                                                                              "artifactId":  "928a630f-c644-45da-892c-247bc800e820",
+                                                                                                              "workspaceId":  "59159579-b29b-4108-94c7-fe4c9536f3f8"
+                                                                                                          }
+                                                                                   }
+                                                                }
+                                          },
+                                          {
+                                              "name":  "proc_gold_sales",
+                                              "type":  "SqlServerStoredProcedure",
+                                              "dependsOn":  [
+                                                                {
+                                                                    "activity":  "proc_gold_date",
+                                                                    "dependencyConditions":  [
+                                                                                                 "Succeeded"
+                                                                                             ]
+                                                                }
+                                                            ],
+                                              "policy":  {
+                                                             "timeout":  "0.12:00:00",
+                                                             "retry":  0,
+                                                             "retryIntervalInSeconds":  30,
+                                                             "secureOutput":  false,
+                                                             "secureInput":  false
+                                                         },
+                                              "typeProperties":  {
+                                                                     "storedProcedureName":  "[gold].[usp_load_fct_sales]"
+                                                                 },
+                                              "linkedService":  {
+                                                                    "name":  "DW_Sales",
+                                                                    "properties":  {
+                                                                                       "annotations":  [
+
+                                                                                                       ],
+                                                                                       "type":  "DataWarehouse",
+                                                                                       "typeProperties":  {
+                                                                                                              "endpoint":  "64vzk65xt5oezmzkfxer3euvh4-pgkrkwm3wieedfgh7zgjknxt7a.datawarehouse.fabric.microsoft.com",
+                                                                                                              "artifactId":  "928a630f-c644-45da-892c-247bc800e820",
+                                                                                                              "workspaceId":  "59159579-b29b-4108-94c7-fe4c9536f3f8"
+                                                                                                          }
+                                                                                   }
+                                                                }
+                                          }
+                                      ],
+                       "annotations":  [
+
+                                       ]
+                   }
+}

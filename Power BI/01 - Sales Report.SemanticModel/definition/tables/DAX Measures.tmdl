@@ -1,0 +1,609 @@
+table 'DAX Measures'
+	lineageTag: abc9b107-2bfb-45cd-a0ca-33d25c94c04b
+
+	measure 'Sales Amount' =
+			
+			SUM('fct_sales'[sales])
+		formatString: $#,0.00
+		displayFolder: Sales
+		lineageTag: 95e71f12-0237-4d43-bd7f-0ac8f0ab1add
+
+	measure 'Total Profit' =
+			
+			SUM('fct_sales'[profit])
+		formatString: $#,0.00
+		displayFolder: Profit
+		lineageTag: c0000001-0000-0000-0000-000000000001
+
+	measure '# Orders' =
+			
+			DISTINCTCOUNT('fct_sales'[order_id])
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: c0000001-0000-0000-0000-000000000003
+
+	measure 'Profit Margin %' =
+			
+			DIVIDE([Total Profit], [Sales Amount])
+		formatString: 0.0%
+		displayFolder: Profit
+		lineageTag: c0000001-0000-0000-0000-000000000004
+
+	measure 'Average Ticket' =
+			
+			DIVIDE([Sales Amount], [# Orders])
+		formatString: $#,0.00
+		displayFolder: Ticket
+		lineageTag: c0000001-0000-0000-0000-000000000005
+
+	measure 'Weighted Avg Discount %' = ```
+			
+			VAR _weightedDiscount =
+			SUMX(
+			    'fct_sales', 
+			    'fct_sales'[discount] * 'fct_sales'[sales]
+			)
+			RETURN
+			DIVIDE(_weightedDiscount, [Sales Amount])
+			```
+		formatString: 0.0%
+		displayFolder: Discount
+		lineageTag: c0000001-0000-0000-0000-000000000006
+
+	measure 'Orders LY' =
+			
+			CALCULATE([# Orders], SAMEPERIODLASTYEAR('dim_date'[date_value]))
+		formatString: #,0
+		displayFolder: Orders
+		lineageTag: c0000001-0000-0000-0000-000000000009
+
+	measure 'Avg Ticket LY' =
+			
+			CALCULATE([Average Ticket], SAMEPERIODLASTYEAR('dim_date'[date_value]))
+		formatString: $#,0.00
+		displayFolder: Ticket
+		lineageTag: c0000001-0000-0000-0000-000000000010
+
+	measure 'Sales YoY%' =
+			
+			DIVIDE( [Sales Amount] - [Sales LY], ABS( [Sales LY] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Sales
+		lineageTag: c0000001-0000-0000-0000-000000000011
+
+	measure 'Profit YoY %' =
+			
+			DIVIDE([Total Profit] - [Profit LY], ABS([Profit LY]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Profit
+		lineageTag: c0000001-0000-0000-0000-000000000012
+
+	measure 'Orders YoY %' =
+			
+			DIVIDE([# Orders] - [Orders LY], ABS([Orders LY]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Orders
+		lineageTag: c0000001-0000-0000-0000-000000000013
+
+	measure 'Avg Ticket YoY %' =
+			
+			DIVIDE([Average Ticket] - [Avg Ticket LY], ABS([Avg Ticket LY]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Ticket
+		lineageTag: c0000001-0000-0000-0000-000000000014
+
+	measure 'Profit Margin % YoY pp' =
+			VAR _marginLY =
+			    CALCULATE([Profit Margin %], SAMEPERIODLASTYEAR('dim_date'[date_value]))
+			RETURN
+			[Profit Margin %] - _marginLY
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Profit
+		lineageTag: c0000001-0000-0000-0000-000000000015
+
+	measure 'Avg Discount YoY pp' = ```
+			
+			VAR _discountLY =
+			CALCULATE(
+			    [Weighted Avg Discount %], 
+			    SAMEPERIODLASTYEAR('dim_date'[date_value])
+			)
+			RETURN
+			[Weighted Avg Discount %] - _discountLY
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Discount
+		lineageTag: c0000001-0000-0000-0000-000000000016
+
+	measure '# Active Customers' =
+			
+			DISTINCTCOUNT('fct_sales'[sk_customer])
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: c0000001-0000-0000-0000-000000000017
+
+	measure 'Card Total Sales' =
+			
+			HtmlKpiCard("TOTAL SALES", [Sales Amount], "money", [Sales YoY%], "percent", "vs last year", "dark", "true")
+		displayFolder: Cards
+		lineageTag: bd3ddf99-d077-47a7-9717-f7dcef576ede
+
+	measure 'Card Total Profit' =
+			
+			HtmlKpiCard("TOTAL PROFIT", [Total Profit], "money", [Profit YoY %], "percent", "vs last year", "light", "true")
+		displayFolder: Cards
+		lineageTag: b9248780-4a33-45ae-bf7a-a335c9ad806b
+
+	measure 'Card Profit Margin' =
+			
+			HtmlKpiCard("PROFIT MARGIN", [Profit Margin %], "percent", [Profit Margin % YoY pp], "percent", "vs last year", "light", "true")
+		displayFolder: Cards
+		lineageTag: 85ae1afd-fb04-4836-a158-aad7a3e8e419
+
+	measure RFM_Score = ```
+			
+			CALCULATE(
+			    [Customer Count],
+			    FILTER(
+			        dim_customer, 
+			        [RFM_Recency] >= MIN(AuxRecency[Min]) && 
+			        [RFM_Recency] <= MAX(AuxRecency[Max]) && 
+			        [RFM_Frequency] >= MIN(AuxFrequency[Min]) && 
+			        [RFM_Frequency] <= MAX(AuxFrequency[Max])
+			    )
+			)
+			```
+		formatString: 0
+		displayFolder: RFM
+		lineageTag: 3e6d5ceb-c905-49da-b79c-18db8ab7ee32
+
+	measure RFM_Recency =
+			
+			VAR _cutOffDate = MIN(MAX(dim_date[date_value]), TODAY())
+			VAR _Recency = DATEDIFF([Last Purchase], [Last Purchase All],  DAY)
+			RETURN _Recency
+		formatString: 0
+		displayFolder: RFM
+		lineageTag: f09e6a14-7349-4638-866f-7ffceb66ca3d
+
+	measure RFM_Frequency = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(fct_sales[row_id]),
+			    DATESINPERIOD(dim_date[date_value], [Last Purchase All], -365, DAY)
+			)
+			
+			```
+		formatString: 0
+		displayFolder: RFM
+		lineageTag: 28173876-2581-47e4-a0e8-90a9ff7f1fde
+
+	measure 'Customer Count' = DISTINCTCOUNT(fct_sales[sk_customer])
+		formatString: 0
+		displayFolder: RFM
+		lineageTag: 8414216c-52d6-4163-bad0-9afdeb59a139
+
+	measure 'Last Purchase All' = ```
+			
+			    MAXX(
+			        ALL(fct_sales),
+			        DATE(
+			            VALUE(LEFT(FORMAT(fct_sales[sk_order_date], "00000000"), 4)),
+			            VALUE(MID(FORMAT(fct_sales[sk_order_date], "00000000"), 5, 2)),
+			            VALUE(RIGHT(FORMAT(fct_sales[sk_order_date], "00000000"), 2))
+			        )
+			    )
+			```
+		formatString: General Date
+		displayFolder: RFM
+		lineageTag: 5b11ac52-ff64-4491-9f5f-45016b0f83ea
+
+	measure 'Last Purchase' = ```
+			
+			    MAXX(
+			        fct_sales,
+			        DATE(
+			            VALUE(LEFT(FORMAT(fct_sales[sk_order_date], "00000000"), 4)),
+			            VALUE(MID(FORMAT(fct_sales[sk_order_date], "00000000"), 5, 2)),
+			            VALUE(RIGHT(FORMAT(fct_sales[sk_order_date], "00000000"), 2))
+			        )
+			    )
+			```
+		formatString: dd/mm/yyyy
+		displayFolder: RFM
+		lineageTag: 8cff3bdc-f878-4dc4-901b-6f2c899a0a49
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure RFM_MonetaryScore = ```
+			
+			CALCULATE(
+			    [Sales Amount],
+			    FILTER(
+			        dim_customer, 
+			        [RFM_Recency] >= MIN(AuxRecency[Min]) && 
+			        [RFM_Recency] <= MAX(AuxRecency[Max]) && 
+			        [RFM_Frequency] >= MIN(AuxFrequency[Min]) && 
+			        [RFM_Frequency] <= MAX(AuxFrequency[Max])
+			    )
+			)
+			```
+		formatString: $#,0.00
+		displayFolder: RFM
+		lineageTag: 10667ba6-a008-4601-b2e2-eabc3136f85d
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Card Orders' =
+			
+			HtmlKpiCard("ORDERS", [# Orders], "unit", [Orders YoY %], "percent", "vs last year", "light", "true")
+		displayFolder: Cards
+		lineageTag: 0a2122ee-6427-418e-9996-38e1d81d886f
+
+	measure 'Card Avg Order Value' =
+			
+			HtmlKpiCard("AVG ORDER VALUE", [Average Ticket], "money", [Avg Ticket YoY %], "percent", "vs last year", "light", "true")
+		displayFolder: Cards
+		lineageTag: ac0dd848-ece0-427c-9c7a-1e3dfbd04288
+
+	measure 'Card Avg Discount' =
+			
+			HtmlKpiCard("AVG DISCOUNT", [Weighted Avg Discount %], "percent", [Avg Discount YoY pp], "percent",  "weighted by sales", "light", "false")
+		displayFolder: Cards
+		lineageTag: 6a1ddf37-1fcb-4bae-9dde-bf3bc34fecf7
+
+	measure 'Card Active Customer' = ```
+			
+			HtmlKpiCard(
+			    "ACTIVE CUSTOMERS", 
+			    [# Active Customers], 
+			    "unit", 
+			    [Active Customers YoY %], 
+			    "percent", 
+			    "vs last year", 
+			    "dark", 
+			    "true"
+			)
+			```
+		displayFolder: Cards
+		lineageTag: c9117413-be97-4949-890f-6f260e7a387e
+
+	measure '# Active Customers LY' = ```
+			
+			CALCULATE(
+			    [# Active Customers], 
+			    SAMEPERIODLASTYEAR('dim_date'[date_value])
+			)
+			```
+		formatString: 0
+		displayFolder: Customers
+		lineageTag: 69f028b7-93cc-4aae-a118-37f62994480b
+
+	measure 'Active Customers YoY %' =
+			
+			DIVIDE( [# Active Customers] - [# Active Customers LY], ABS( [# Active Customers LY] ) )
+		displayFolder: Customers
+		lineageTag: 95913d95-299f-4fa2-97ed-9429a40cccc6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top 10 Products Sales' =
+			
+			VAR __Top10Names =
+			    TOPN(
+			        10,
+			        ALL( dim_product[product_name] ),
+			        [Sales Amount],
+			        DESC
+			    )
+			VAR __Result =
+			    CALCULATE(
+			        [Sales Amount],
+			        KEEPFILTERS( __Top10Names )
+			    )
+			RETURN
+			    __Result
+		displayFolder: Sales
+		lineageTag: 44f5818e-c2c0-42df-9520-f24822f08524
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top 10 Products Profit' =
+			
+			VAR __Top10Names =
+			    TOPN(
+			        10,
+			        ALL( dim_product[product_name] ),
+			        [Total Profit],
+			        DESC
+			    )
+			VAR __Result =
+			    CALCULATE(
+			        [Total Profit],
+			        KEEPFILTERS( __Top10Names )
+			    )
+			RETURN
+			    __Result
+		displayFolder: Profit
+		lineageTag: 6f8eb565-7ab8-47d4-a664-642c48bfef04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# New Customers' =
+			
+			
+			VAR _periodStart =
+			IF(
+			    HASONEVALUE(dim_date[year]),
+			    MIN('dim_date'[date_value]),
+			    CALCULATE(
+			        MIN('dim_date'[date_value]),
+			        dim_date[year] = MAX(dim_date[year])
+			    )
+			)
+			VAR _existingBeforePeriod =
+			CALCULATETABLE(
+			    VALUES( 'fct_sales'[sk_customer] ),
+			    FILTER( ALL( 'dim_date' ), 'dim_date'[date_value] < _periodStart ),
+			    ALL( 'fct_sales' )
+			)
+			RETURN
+			CALCULATE(
+			    DISTINCTCOUNT( 'fct_sales'[sk_customer] ),
+			    NOT 'fct_sales'[sk_customer] IN _existingBeforePeriod
+			) + 0
+		formatString: 0
+		displayFolder: Customers
+		lineageTag: 5e77be62-130a-4e22-9b10-78f05678205f
+
+	measure 'Retention Rate %' =
+			
+			VAR __CurrentCustomers =
+			    VALUES( fct_sales[sk_customer] )
+			
+			VAR __PreviousPeriodCustomers =
+			    CALCULATETABLE(
+			        VALUES( fct_sales[sk_customer] ),
+			        DATEADD( dim_date[date_value], -1, MONTH )
+			    )
+			
+			VAR __RetainedCustomers =
+			    INTERSECT( __CurrentCustomers, __PreviousPeriodCustomers )
+			
+			VAR __RetainedCount =
+			    COUNTROWS( __RetainedCustomers )
+			
+			VAR __PreviousCount =
+			    COUNTROWS( __PreviousPeriodCustomers )
+			
+			VAR __Result =
+			    DIVIDE( __RetainedCount, __PreviousCount )
+			
+			RETURN
+			    __Result
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Customers
+		lineageTag: 0e43d8c7-5456-48ac-ad5a-0f1225e7cca1
+
+	measure 'Sales LY' =
+			
+			CALCULATE([Sales Amount], SAMEPERIODLASTYEAR('dim_date'[date_value]))
+		displayFolder: Sales
+		lineageTag: ac6f3e8b-3100-43f5-a829-0eb711d94dcf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit LY' =
+			
+			CALCULATE([Total Profit], SAMEPERIODLASTYEAR('dim_date'[date_value]))
+		displayFolder: Profit
+		lineageTag: 8ddf5524-0628-4dc5-82e4-18f82bd06a2b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Card New Customer' = ```
+			
+			HtmlKpiCard(
+			    "NEW CUSTOMERS", 
+			    [# New Customers], 
+			    "unit", 
+			    [Active Customers YoY %], 
+			    "percent", 
+			    "vs last year", 
+			    "dark", 
+			    "true"
+			)
+			```
+		displayFolder: Cards
+		lineageTag: f9c2c38e-a703-4dec-8296-34f3db0dec63
+
+	measure '# New Customers LY' =
+			
+			VAR __MaxYear =
+			    CALCULATE( MAX( dim_date[year] ), ALL( dim_date ) )
+			
+			VAR __PeriodStart =
+			    IF(
+			        HASONEVALUE( dim_date[year] ),
+			        MIN( dim_date[date_value] ),
+			        CALCULATE(
+			            MIN( dim_date[date_value] ),
+			            dim_date[year] = MAX( dim_date[year] )
+			        )
+			    )
+			VAR __PeriodEnd =
+			    IF(
+			        HASONEVALUE( dim_date[year] ),
+			        MAX( dim_date[date_value] ),
+			        CALCULATE(
+			            MAX( dim_date[date_value] ),
+			            dim_date[year] = MAX( dim_date[year] )
+			        )
+			    )
+			
+			VAR __LYStart =
+			    DATE( YEAR( __PeriodStart ) - 1, MONTH( __PeriodStart ), DAY( __PeriodStart ) )
+			VAR __LYEnd =
+			    DATE( YEAR( __PeriodEnd ) - 1, MONTH( __PeriodEnd ), DAY( __PeriodEnd ) )
+			
+			VAR __ExistingBeforeLY =
+			    CALCULATETABLE(
+			        VALUES( fct_sales[sk_customer] ),
+			        FILTER( ALL( dim_date ), dim_date[date_value] < __LYStart ),
+			        ALL( fct_sales )
+			    )
+			VAR __Result =
+			    CALCULATE(
+			        DISTINCTCOUNT( fct_sales[sk_customer] ),
+			        FILTER(
+			            ALL( dim_date ),
+			            dim_date[date_value] >= __LYStart
+			                && dim_date[date_value] <= __LYEnd
+			        ),
+			        ALL( fct_sales ),
+			        NOT fct_sales[sk_customer] IN __ExistingBeforeLY
+			    ) + 0
+			RETURN
+			    __Result
+		formatString: 0
+		displayFolder: Customers
+		lineageTag: 9164f1a3-4939-4c4d-afc6-bcf37e4c2c47
+
+	measure '# Champions' =
+			
+			VAR __RecencyMin =
+			    CALCULATE(
+			        MIN( AuxRecency[Min] ),
+			        AuxRecency[Recency] = 5
+			    )
+			VAR __RecencyMax =
+			    CALCULATE(
+			        MAX( AuxRecency[Max] ),
+			        AuxRecency[Recency] = 5
+			    )
+			VAR __FrequencyMin =
+			    CALCULATE(
+			        MIN( AuxFrequency[Min] ),
+			        AuxFrequency[Frequency] = 5
+			    )
+			VAR __FrequencyMax =
+			    CALCULATE(
+			        MAX( AuxFrequency[Max] ),
+			        AuxFrequency[Frequency] = 5
+			    )
+			VAR __Result =
+			    CALCULATE(
+			        [Customer Count],
+			        FILTER(
+			            dim_customer,
+			            [RFM_Recency] >= __RecencyMin
+			                && [RFM_Recency] <= __RecencyMax
+			                && [RFM_Frequency] >= __FrequencyMin
+			                && [RFM_Frequency] <= __FrequencyMax
+			        )
+			    )
+			RETURN
+			    __Result
+		formatString: 0
+		displayFolder: RFM
+		lineageTag: 54072b24-3008-4df9-a887-249e231b2abd
+
+	measure 'Card Champions Customer' = ```
+			
+			HtmlKpiCard(
+			    "CHAMPIONS", 
+			    [# Champions], 
+			    "unit", 
+			    BLANK(), 
+			    "percent", 
+			    "", 
+			    "light", 
+			    "true"
+			)
+			```
+		displayFolder: Cards
+		lineageTag: 90bfc3fe-0533-4c7e-8088-ff199d0fc850
+
+	measure '# Subcategories' =
+			
+			DISTINCTCOUNT(dim_product[sub_category])
+		formatString: 0
+		lineageTag: a547da89-d7b0-4d29-8495-013505bcd2b7
+
+	measure '# Categories' =
+			
+			DISTINCTCOUNT(dim_product[category])
+		formatString: 0
+		lineageTag: ddd0f16c-ca8a-4653-9655-2c6674239d64
+
+	measure '# Active Products' =
+			
+			DISTINCTCOUNT(fct_sales[sk_product])
+		formatString: 0
+		lineageTag: aa097020-03f3-4653-bf69-aa69b5939bc4
+
+	measure '# Active Products LY' = ```
+			
+			[# Active Products] -
+			CALCULATE(
+			    [# Active Products], 
+			    SAMEPERIODLASTYEAR('dim_date'[date_value])
+			)
+			```
+		formatString: 0
+		lineageTag: 6168b2f5-ec77-4a16-b0a3-0577eee12378
+
+	measure 'Active Products YoY %' =
+			
+			DIVIDE( [# Active Products] - [# Active Products LY], ABS( [# Active Products LY] ) )
+		lineageTag: 455843ed-7f03-419f-9486-ead144a9c402
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Card Active Products' = ```
+			
+			HtmlKpiCard(
+			    "ACTIVE PRODUCTS", 
+			    [# Active Products], 
+			    "unit", 
+			    [# Active Products LY], 
+			    "unit", 
+			    "SKUs vs last year", 
+			    "dark", 
+			    "true"
+			)
+			```
+		displayFolder: Cards
+		lineageTag: 5ab6504c-0c3b-4d92-87fe-fb7be054d497
+
+	measure 'Card Subcategories' = ```
+			
+			HtmlKpiCard(
+			    "SUB-CATEGORIES", 
+			    [# Subcategories], 
+			    "unit", 
+			    BLANK(),
+			    "unit", 
+			    "", 
+			    "light", 
+			    "true"
+			)
+			```
+		displayFolder: Cards
+		lineageTag: 3b33a5b7-b287-4475-902e-8e5fea518359
+
+	column Value
+		isHidden
+		lineageTag: eac73de5-0337-4106-88b1-07b2e3cf3355
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'DAX Measures' = calculated
+		mode: import
+		source = {""}
+
+	annotation PBI_Id = 37b8a2b17f5a4476b3d0a28a18819954
+

@@ -1,0 +1,64 @@
+table dim_customer
+	lineageTag: e99994ce-7011-47a4-a1a5-7bb6d1514416
+
+	column sk_customer
+		dataType: int64
+		formatString: 0
+		lineageTag: 01d37bfa-8e54-440c-b1ab-772b9f9bd5a2
+		summarizeBy: none
+		sourceColumn: sk_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 9ff1a8e7-dec3-42c2-8fbe-3aec8c6c5520
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 58592412-5a76-4a76-a0bb-10a30edf4643
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: e2cd162f-d989-4761-b8af-dc595532ede4
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f7a58218-78c7-47b9-96b9-f0ae8426e254
+		summarizeBy: none
+		sourceColumn: load_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column update_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: eb573bc0-e8fc-4dde-b1ec-fdf81f81477e
+		summarizeBy: none
+		sourceColumn: update_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("64vzk65xt5oezmzkfxer3euvh4-snmvovnktxkufok7kmdcwkwzba.datawarehouse.fabric.microsoft.com"),
+				    DW_Sales = Source{[Name="DW_Sales"]}[Data],
+				    gold_dim_customer = DW_Sales{[Schema="gold",Item="dim_customer"]}[Data]
+				in
+				    gold_dim_customer
+

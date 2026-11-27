@@ -1,0 +1,25 @@
+{
+  "name": "Sales",
+  "textClasses": {
+    "label": {
+      "fontSize": 12
+    },
+    "callout": {
+      "fontFace": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif"
+    },
+    "title": {
+      "fontFace": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+      "fontSize": 14
+    }
+  },
+  "dataColors": [
+    "#5B5EA6",
+    "#7B7FE8",
+    "#3D3D9E",
+    "#00C49A",
+    "#E8534A",
+    "#F5A623",
+    "#3D9BE9",
+    "#F5F6FA"
+  ]
+}

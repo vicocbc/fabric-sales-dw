@@ -1,0 +1,82 @@
+table dim_location
+	lineageTag: ba0b8f1a-c989-4b5b-91f4-8b3bb90c2966
+
+	column sk_location
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f627e85-8b70-432d-97de-6f8eda6ff69d
+		summarizeBy: none
+		sourceColumn: sk_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: 674d21aa-50bb-4b04-9f5f-915987052743
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 16c8fc54-ef2d-42da-a9d2-777932f7aaf9
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 18da0dd7-2db8-4bbf-9d2d-d29544eb3a50
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 240f86a4-6a60-4973-9f29-14f75a92aa67
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: b8a3cc62-619c-4a61-88c0-337006759e5c
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 36609573-be95-4f75-890c-27c4e735cc64
+		summarizeBy: none
+		sourceColumn: load_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column update_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 85f0ef5f-3eed-41cd-8e44-3e66b645bfc7
+		summarizeBy: none
+		sourceColumn: update_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_location = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("64vzk65xt5oezmzkfxer3euvh4-snmvovnktxkufok7kmdcwkwzba.datawarehouse.fabric.microsoft.com"),
+				    DW_Sales = Source{[Name="DW_Sales"]}[Data],
+				    gold_dim_location = DW_Sales{[Schema="gold",Item="dim_location"]}[Data]
+				in
+				    gold_dim_location
+
+	annotation PBI_ResultType = Table
+

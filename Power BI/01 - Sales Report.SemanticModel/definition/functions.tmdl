@@ -1,0 +1,162 @@
+/// rawSub = BLANK → entire sub line is hidden
+/// Not exactly one dim_date[year] in context → sub line shows "All years" / the selected years instead of YoY
+function HtmlKpiCard =
+		(
+		            title          : STRING,
+		            rawMain        : NUMERIC,
+		            mainType       : STRING,
+		            rawSub         : NUMERIC,
+		            subType        : STRING,
+		            subTitle       : STRING,
+		            theme          : STRING,
+		            positiveIsGood : STRING
+		        ) =>
+		
+		        // ── Cores por tema ──────────────────────────────────────────────
+		        VAR __ColorTitle    = IF(theme = "dark", "#94a3b8", "#64748b")
+		        VAR __ColorMain     = IF(theme = "dark", "#f1f5f9", "#0f172a")
+		        VAR __ColorSubTitle = IF(theme = "dark", "#94a3b8", "#64748b")
+		        VAR __ColorNeutral  = IF(theme = "dark", "#94a3b8", "#64748b")
+		        // ───────────────────────────────────────────────────────────────
+		
+		        // ── Flags ───────────────────────────────────────────────────────
+		        VAR __IsBlank   = ISBLANK(rawSub)
+		        VAR __IsZero    = NOT __IsBlank && rawSub = 0
+		        VAR __IsNeutral = __IsBlank || __IsZero
+		        // ───────────────────────────────────────────────────────────────
+		
+		        // ── Seleção de ano: YoY só faz sentido com exatamente 1 ano ────
+		        VAR __YearCount    = COUNTROWS(VALUES('dim_date'[year]))
+		        VAR __AllYearCount = COUNTROWS(ALL('dim_date'[year]))
+		        VAR __HasOneYear   = __YearCount = 1
+		        VAR __MinYear      = MIN('dim_date'[year])
+		        VAR __MaxYear      = MAX('dim_date'[year])
+		        VAR __PeriodLabel =
+		            SWITCH(
+		                TRUE(),
+		                __YearCount = __AllYearCount,                 "All years",
+		                __MaxYear - __MinYear + 1 = __YearCount,      __MinYear & "–" & __MaxYear,
+		                CONCATENATEX(VALUES('dim_date'[year]), 'dim_date'[year], ", ", 'dim_date'[year], ASC)
+		            )
+		        // ───────────────────────────────────────────────────────────────
+		
+		        VAR __MainValue =
+		            SWITCH(
+		                mainType,
+		                "money",
+		                    SWITCH(
+		                        TRUE(),
+		                        ABS(rawMain) >= 1000000, "$" & FORMAT(rawMain / 1000000, "#,##0.00") & "M",
+		                        ABS(rawMain) >= 1000,    "$" & FORMAT(rawMain / 1000,    "#,##0.00") & "K",
+		                                                 "$" & FORMAT(rawMain,           "#,##0.00")
+		                    ),
+		                "unit",
+		                    SWITCH(
+		                        TRUE(),
+		                        ABS(rawMain) >= 1000000, FORMAT(rawMain / 1000000, "#,##0.00") & "M",
+		                        ABS(rawMain) >= 1000,    FORMAT(rawMain / 1000,    "#,##0.00") & "K",
+		                                                 FORMAT(rawMain,           "#,##0")
+		                    ),
+		                "percent", FORMAT(rawMain, "+0.00%;-0.00%;0%"),
+		                "float",   FORMAT(rawMain, "#,##0.00"),
+		                FORMAT(rawMain, "#,##0.00")
+		            )
+		
+		        VAR __SubFormatted =
+		            SWITCH(
+		                TRUE(),
+		                // BLANK → string vazia, linha some
+		                __IsBlank, "",
+		                // ZERO → mostra "0%" / "$0.00" / "0" / "0.00" sem sinal
+		                __IsZero,
+		                    SWITCH(
+		                        subType,
+		                        "money",   "$0.00",
+		                        "unit",    "0",
+		                        "percent", "0%",
+		                        "float",   "0.00",
+		                        "0.00"
+		                    ),
+		                // CASO NORMAL → com sinal
+		                SWITCH(
+		                    subType,
+		                    "money",
+		                        SWITCH(
+		                            TRUE(),
+		                            ABS(rawSub) >= 1000000, "$" & FORMAT(rawSub / 1000000, "+#,##0.00;-#,##0.00") & "M",
+		                            ABS(rawSub) >= 1000,    "$" & FORMAT(rawSub / 1000,    "+#,##0.00;-#,##0.00") & "K",
+		                                                    "$" & FORMAT(rawSub,           "+#,##0.00;-#,##0.00")
+		                        ),
+		                    "unit",
+		                        SWITCH(
+		                            TRUE(),
+		                            ABS(rawSub) >= 1000000, FORMAT(rawSub / 1000000, "+#,##0.00;-#,##0.00") & "M",
+		                            ABS(rawSub) >= 1000,    FORMAT(rawSub / 1000,    "+#,##0.00;-#,##0.00") & "K",
+		                                                    FORMAT(rawSub,           "+#,##0;-#,##0")
+		                        ),
+		                    "percent", FORMAT(rawSub, "+0.00%;-0.00%;0%"),
+		                    "float",   FORMAT(rawSub, "+#,##0.00;-#,##0.00"),
+		                    FORMAT(rawSub, "+#,##0.00;-#,##0.00")
+		                )
+		            )
+		
+		        // ── Lógica de cor e seta ────────────────────────────────────────
+		        VAR __IsPositive = NOT __IsBlank && rawSub > 0
+		        VAR __IsGood =
+		            IF(
+		                positiveIsGood = "true",
+		                __IsPositive,
+		                NOT __IsPositive
+		            )
+		
+		        VAR __ArrowColor =
+		            IF(
+		                __IsNeutral,
+		                __ColorNeutral,
+		                IF(__IsGood, "#22c55e", "#ef4444")
+		            )
+		
+		        VAR __Arrow =
+		            IF(
+		                __IsNeutral,
+		                "",
+		                IF(__IsPositive, "▲", "▼")
+		            )
+		
+		        VAR __ArrowSpacing = IF(__IsNeutral, "", " ")
+		        // ───────────────────────────────────────────────────────────────
+		
+		        // ── Bloco do subvalor: monta ou some inteiro ────────────────────
+		        VAR __SubBlock =
+		            SWITCH(
+		                TRUE(),
+		                // Nenhum ano ou vários anos → texto neutro no lugar do YoY
+		                NOT __HasOneYear,
+		                    "<div style='display:flex;align-items:center;gap:4px;margin-top:4px;'>
+		                        <span style='font-size:12px;color:" & __ColorNeutral & ";'>" & __PeriodLabel & "</span>
+		                    </div>",
+		                __IsBlank,
+		                "",
+		                "<div style='display:flex;align-items:center;gap:4px;margin-top:4px;'>
+		                    <span style='font-size:15px;font-weight:700;color:" & __ArrowColor & ";'>"
+		                        & __Arrow & __ArrowSpacing & __SubFormatted &
+		                    "</span>
+		                    <span style='font-size:12px;color:" & __ColorSubTitle & ";'>" & subTitle & "</span>
+		                </div>"
+		            )
+		        // ───────────────────────────────────────────────────────────────
+		
+		        VAR __HTML =
+		        "<div style='font-family:Segoe UI,sans-serif;padding:20px 24px;background:transparent;display:flex;flex-direction:column;gap:4px;'>
+		            <span style='font-size:14px;font-weight:600;STRING-transform:uppercase;letter-spacing:0.3em;color:" & __ColorTitle & ";'>"
+		                & title &
+		            "</span>
+		            <span style='font-size:32px;font-weight:700;color:" & __ColorMain & ";line-height:1.1;'>"
+		                & __MainValue &
+		            "</span>"
+		            & __SubBlock &
+		        "</div>"
+		
+		        RETURN __HTML
+	lineageTag: 65c72587-3925-4c61-bd6b-294f13c5a02c
+

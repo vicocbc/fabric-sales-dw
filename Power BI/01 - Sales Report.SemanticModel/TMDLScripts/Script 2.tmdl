@@ -1,0 +1,1279 @@
+createOrReplace
+
+	model Model
+		culture: en-US
+		defaultPowerBIDataSourceVersion: powerBI_V3
+		sourceQueryCulture: en-ID
+		dataAccessOptions
+			legacyRedirects
+			returnErrorValuesAsNull
+
+		table dim_customer
+			lineageTag: e99994ce-7011-47a4-a1a5-7bb6d1514416
+
+			column sk_customer
+				dataType: int64
+				formatString: 0
+				lineageTag: 01d37bfa-8e54-440c-b1ab-772b9f9bd5a2
+				summarizeBy: none
+				sourceColumn: sk_customer
+
+				annotation SummarizationSetBy = Automatic
+
+			column customer_id
+				dataType: string
+				lineageTag: 9ff1a8e7-dec3-42c2-8fbe-3aec8c6c5520
+				summarizeBy: none
+				sourceColumn: customer_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column customer_name
+				dataType: string
+				lineageTag: 58592412-5a76-4a76-a0bb-10a30edf4643
+				summarizeBy: none
+				sourceColumn: customer_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column segment
+				dataType: string
+				lineageTag: e2cd162f-d989-4761-b8af-dc595532ede4
+				summarizeBy: none
+				sourceColumn: segment
+
+				annotation SummarizationSetBy = Automatic
+
+			column load_datetime
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: f7a58218-78c7-47b9-96b9-f0ae8426e254
+				summarizeBy: none
+				sourceColumn: load_datetime
+
+				annotation SummarizationSetBy = Automatic
+
+			column update_datetime
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: eb573bc0-e8fc-4dde-b1ec-fdf81f81477e
+				summarizeBy: none
+				sourceColumn: update_datetime
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_customer = m
+				mode: import
+				source =
+						let
+						    Source = Sql.Databases("64vzk65xt5oezmzkfxer3euvh4-snmvovnktxkufok7kmdcwkwzba.datawarehouse.fabric.microsoft.com"),
+						    DW_Sales = Source{[Name="DW_Sales"]}[Data],
+						    gold_dim_customer = DW_Sales{[Schema="gold",Item="dim_customer"]}[Data]
+						in
+						    gold_dim_customer
+
+		table dim_date
+			lineageTag: 5f760e03-6de6-4633-9269-901405598cf6
+			dataCategory: Time
+
+			column sk_date
+				dataType: int64
+				formatString: 0
+				lineageTag: 4194df1a-71c1-49d2-9d30-18f70f7196ec
+				summarizeBy: none
+				sourceColumn: sk_date
+
+				annotation SummarizationSetBy = Automatic
+
+			column date_value
+				dataType: dateTime
+				isKey
+				formatString: dd/mm/yyyy
+				lineageTag: 2fd9c818-d9a0-49c1-9735-98db207a0c6d
+				summarizeBy: none
+				sourceColumn: date_value
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation UnderlyingDateTimeDataType = Date
+
+				annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+			column year
+				dataType: int64
+				formatString: 0
+				lineageTag: e3513cd4-7782-4be1-aa53-674c709afa33
+				summarizeBy: none
+				sourceColumn: year
+
+				annotation SummarizationSetBy = Automatic
+
+			column quarter
+				dataType: int64
+				formatString: 0
+				lineageTag: 2b380f5e-3327-4b12-b242-f8584ec8988a
+				summarizeBy: none
+				sourceColumn: quarter
+
+				annotation SummarizationSetBy = Automatic
+
+			column month
+				dataType: int64
+				formatString: 0
+				lineageTag: 878ee8e9-a4a9-445c-9fe3-c10e17dc4e35
+				summarizeBy: none
+				sourceColumn: month
+
+				annotation SummarizationSetBy = Automatic
+
+			column month_name
+				dataType: string
+				lineageTag: b8e1640a-565e-4c8c-b96d-7eceeb530a13
+				summarizeBy: none
+				sourceColumn: month_name
+				sortByColumn: month
+
+				changedProperty = SortByColumn
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isText":true}
+
+			column day
+				dataType: int64
+				formatString: 0
+				lineageTag: a5baec36-9f3e-4dc2-894a-4dbcc896a8f0
+				summarizeBy: none
+				sourceColumn: day
+
+				annotation SummarizationSetBy = Automatic
+
+			column day_of_week
+				dataType: int64
+				formatString: 0
+				lineageTag: bf6230c2-47df-4a53-a809-10f9c78bcfd4
+				summarizeBy: none
+				sourceColumn: day_of_week
+
+				annotation SummarizationSetBy = Automatic
+
+			column day_name
+				dataType: string
+				lineageTag: c377fead-b1b4-4d5e-97c0-7eafad9a5816
+				summarizeBy: none
+				sourceColumn: day_name
+				sortByColumn: day_of_week
+
+				changedProperty = SortByColumn
+
+				annotation SummarizationSetBy = Automatic
+
+			column week_of_year
+				dataType: int64
+				formatString: 0
+				lineageTag: 1dc45a95-87eb-438b-93d3-622eb64ea93b
+				summarizeBy: none
+				sourceColumn: week_of_year
+
+				annotation SummarizationSetBy = Automatic
+
+			column is_weekend
+				dataType: boolean
+				formatString: """TRUE"";""TRUE"";""FALSE"""
+				lineageTag: feb59b25-e7d3-4429-92dd-5f2a2339bcf0
+				summarizeBy: none
+				sourceColumn: is_weekend
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_date = m
+				mode: import
+				source =
+						let
+						    Source = Sql.Databases("64vzk65xt5oezmzkfxer3euvh4-snmvovnktxkufok7kmdcwkwzba.datawarehouse.fabric.microsoft.com"),
+						    DW_Sales = Source{[Name="DW_Sales"]}[Data],
+						    gold_dim_date = DW_Sales{[Schema="gold",Item="dim_date"]}[Data]
+						in
+						    gold_dim_date
+
+		table dim_location
+			lineageTag: ba0b8f1a-c989-4b5b-91f4-8b3bb90c2966
+
+			column sk_location
+				dataType: int64
+				formatString: 0
+				lineageTag: 9f627e85-8b70-432d-97de-6f8eda6ff69d
+				summarizeBy: none
+				sourceColumn: sk_location
+
+				annotation SummarizationSetBy = Automatic
+
+			column postal_code
+				dataType: string
+				lineageTag: 674d21aa-50bb-4b04-9f5f-915987052743
+				summarizeBy: none
+				sourceColumn: postal_code
+
+				annotation SummarizationSetBy = Automatic
+
+			column city
+				dataType: string
+				lineageTag: 16c8fc54-ef2d-42da-a9d2-777932f7aaf9
+				summarizeBy: none
+				sourceColumn: city
+
+				annotation SummarizationSetBy = Automatic
+
+			column state
+				dataType: string
+				lineageTag: 18da0dd7-2db8-4bbf-9d2d-d29544eb3a50
+				summarizeBy: none
+				sourceColumn: state
+
+				annotation SummarizationSetBy = Automatic
+
+			column region
+				dataType: string
+				lineageTag: 240f86a4-6a60-4973-9f29-14f75a92aa67
+				summarizeBy: none
+				sourceColumn: region
+
+				annotation SummarizationSetBy = Automatic
+
+			column country
+				dataType: string
+				lineageTag: b8a3cc62-619c-4a61-88c0-337006759e5c
+				summarizeBy: none
+				sourceColumn: country
+
+				annotation SummarizationSetBy = Automatic
+
+			column load_datetime
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 36609573-be95-4f75-890c-27c4e735cc64
+				summarizeBy: none
+				sourceColumn: load_datetime
+
+				annotation SummarizationSetBy = Automatic
+
+			column update_datetime
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 85f0ef5f-3eed-41cd-8e44-3e66b645bfc7
+				summarizeBy: none
+				sourceColumn: update_datetime
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_location = m
+				mode: import
+				source =
+						let
+						    Source = Sql.Databases("64vzk65xt5oezmzkfxer3euvh4-snmvovnktxkufok7kmdcwkwzba.datawarehouse.fabric.microsoft.com"),
+						    DW_Sales = Source{[Name="DW_Sales"]}[Data],
+						    gold_dim_location = DW_Sales{[Schema="gold",Item="dim_location"]}[Data]
+						in
+						    gold_dim_location
+
+			annotation PBI_ResultType = Table
+
+		table dim_product
+			lineageTag: 2e87c236-4bdd-4c13-941f-b91fc9877d70
+
+			column sk_product
+				dataType: int64
+				formatString: 0
+				lineageTag: cd5b25a2-b752-4850-8be8-2ecc3533ef69
+				summarizeBy: none
+				sourceColumn: sk_product
+
+				annotation SummarizationSetBy = Automatic
+
+			column product_id
+				dataType: string
+				lineageTag: d5867015-5d43-4695-bccf-7a5ef23c5ce1
+				summarizeBy: none
+				sourceColumn: product_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column product_name
+				dataType: string
+				lineageTag: 8c8cc717-0f76-4b13-860d-5db62cd73ac9
+				summarizeBy: none
+				sourceColumn: product_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column category
+				dataType: string
+				lineageTag: 2574fcec-1287-4665-bafa-d412c7fb3abe
+				summarizeBy: none
+				sourceColumn: category
+
+				annotation SummarizationSetBy = Automatic
+
+			column sub_category
+				dataType: string
+				lineageTag: 1ee70e4d-ca42-493d-a6af-b75a4f20f59a
+				summarizeBy: none
+				sourceColumn: sub_category
+
+				annotation SummarizationSetBy = Automatic
+
+			column load_datetime
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: b32bb5e6-e6d1-45bc-9b67-bf7a669302f8
+				summarizeBy: none
+				sourceColumn: load_datetime
+
+				annotation SummarizationSetBy = Automatic
+
+			column update_datetime
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 29488639-5186-405b-8d6b-a23d03cb0c7d
+				summarizeBy: none
+				sourceColumn: update_datetime
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_product = m
+				mode: import
+				source =
+						let
+						    Source = Sql.Databases("64vzk65xt5oezmzkfxer3euvh4-snmvovnktxkufok7kmdcwkwzba.datawarehouse.fabric.microsoft.com"),
+						    DW_Sales = Source{[Name="DW_Sales"]}[Data],
+						    gold_dim_product = DW_Sales{[Schema="gold",Item="dim_product"]}[Data]
+						in
+						    gold_dim_product
+
+			annotation PBI_ResultType = Table
+
+		table fct_sales
+			lineageTag: 919ba90b-292a-4790-b177-7544082c5fcd
+
+			column row_id
+				dataType: int64
+				formatString: 0
+				lineageTag: c790ef32-5c94-42ab-ab9d-46f3fe3b9438
+				summarizeBy: sum
+				sourceColumn: row_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column order_id
+				dataType: string
+				lineageTag: 329a9a60-48a1-4bb0-913e-c976f9e489c3
+				summarizeBy: none
+				sourceColumn: order_id
+
+				annotation SummarizationSetBy = Automatic
+
+			column sk_customer
+				dataType: int64
+				formatString: 0
+				lineageTag: 66a8b1c3-7b8f-437a-bb11-2db3bcf9a0f8
+				summarizeBy: none
+				sourceColumn: sk_customer
+
+				annotation SummarizationSetBy = Automatic
+
+			column sk_product
+				dataType: int64
+				formatString: 0
+				lineageTag: 22ab087c-8ba2-49f7-8090-9bc13b73d225
+				summarizeBy: none
+				sourceColumn: sk_product
+
+				annotation SummarizationSetBy = Automatic
+
+			column sk_location
+				dataType: int64
+				formatString: 0
+				lineageTag: c5b6e041-400e-4c27-a123-f54ae861ed7e
+				summarizeBy: none
+				sourceColumn: sk_location
+
+				annotation SummarizationSetBy = Automatic
+
+			column sk_order_date
+				dataType: int64
+				formatString: 0
+				lineageTag: ae9052d8-3f51-4004-a79e-06a927c06f66
+				summarizeBy: none
+				sourceColumn: sk_order_date
+
+				annotation SummarizationSetBy = Automatic
+
+			column sk_ship_date
+				dataType: int64
+				formatString: 0
+				lineageTag: f9c0bbfa-6067-43ce-a047-b72a2b2b6820
+				summarizeBy: sum
+				sourceColumn: sk_ship_date
+
+				annotation SummarizationSetBy = Automatic
+
+			column ship_mode
+				dataType: string
+				lineageTag: a98a7b28-33ea-4e65-ba90-0abf9264efd3
+				summarizeBy: none
+				sourceColumn: ship_mode
+
+				annotation SummarizationSetBy = Automatic
+
+			column quantity
+				dataType: int64
+				formatString: 0
+				lineageTag: 4a2d1975-88cf-495b-9181-183e1185e3a9
+				summarizeBy: sum
+				sourceColumn: quantity
+
+				annotation SummarizationSetBy = Automatic
+
+			column sales
+				dataType: double
+				lineageTag: f6132a69-5f9e-496e-9280-c48ebd363a81
+				summarizeBy: sum
+				sourceColumn: sales
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column discount
+				dataType: double
+				lineageTag: f0aad32a-1f74-4fee-9c99-57a95edb29e6
+				summarizeBy: sum
+				sourceColumn: discount
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column profit
+				dataType: double
+				lineageTag: 9dd139c1-6ec2-4361-958a-436dc35c64ae
+				summarizeBy: sum
+				sourceColumn: profit
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column sales_with_discount
+				dataType: double
+				lineageTag: 1598c34d-b7ea-4fe3-98e3-b4ed5ae2cbcc
+				summarizeBy: sum
+				sourceColumn: sales_with_discount
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column profit_margin
+				dataType: double
+				lineageTag: 26fea8d6-885f-4f41-926b-6c2a97a8c014
+				summarizeBy: sum
+				sourceColumn: profit_margin
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column is_discount_anomaly
+				dataType: boolean
+				formatString: """TRUE"";""TRUE"";""FALSE"""
+				lineageTag: 4b8d7fc8-04f2-4cf5-b399-9df3ad44327d
+				summarizeBy: none
+				sourceColumn: is_discount_anomaly
+
+				annotation SummarizationSetBy = Automatic
+
+			column load_datetime
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: b0238e6f-8d82-4661-b9f6-d629235ba507
+				summarizeBy: none
+				sourceColumn: load_datetime
+
+				annotation SummarizationSetBy = Automatic
+
+			partition fct_sales = m
+				mode: import
+				source =
+						let
+						    Source = Sql.Databases("64vzk65xt5oezmzkfxer3euvh4-snmvovnktxkufok7kmdcwkwzba.datawarehouse.fabric.microsoft.com"),
+						    DW_Sales = Source{[Name="DW_Sales"]}[Data],
+						    gold_fct_sales = DW_Sales{[Schema="gold",Item="fct_sales"]}[Data]
+						in
+						    gold_fct_sales
+
+			annotation PBI_ResultType = Table
+
+		table 'DAX Measures'
+			lineageTag: abc9b107-2bfb-45cd-a0ca-33d25c94c04b
+
+			measure 'Sales Amount' =
+					
+					SUM('fct_sales'[sales])
+				formatString: $#,0.00
+				displayFolder: Sales
+				lineageTag: 95e71f12-0237-4d43-bd7f-0ac8f0ab1add
+
+			measure 'Total Profit' =
+					
+					SUM('fct_sales'[profit])
+				formatString: $#,0.00
+				displayFolder: Profit
+				lineageTag: c0000001-0000-0000-0000-000000000001
+
+			measure '# Orders' =
+					
+					DISTINCTCOUNT('fct_sales'[order_id])
+				formatString: #,0
+				displayFolder: Orders
+				lineageTag: c0000001-0000-0000-0000-000000000003
+
+			measure 'Profit Margin %' =
+					
+					DIVIDE([Total Profit], [Sales Amount])
+				formatString: 0.0%
+				displayFolder: Profit
+				lineageTag: c0000001-0000-0000-0000-000000000004
+
+			measure 'Average Ticket' =
+					
+					DIVIDE([Sales Amount], [# Orders])
+				formatString: $#,0.00
+				displayFolder: Ticket
+				lineageTag: c0000001-0000-0000-0000-000000000005
+
+			measure 'Weighted Avg Discount %' = ```
+					
+					VAR _weightedDiscount =
+					SUMX(
+					    'fct_sales', 
+					    'fct_sales'[discount] * 'fct_sales'[sales]
+					)
+					RETURN
+					DIVIDE(_weightedDiscount, [Sales Amount])
+					```
+				formatString: 0.0%
+				displayFolder: Discount
+				lineageTag: c0000001-0000-0000-0000-000000000006
+
+			measure 'Orders LY' =
+					
+					CALCULATE([# Orders], SAMEPERIODLASTYEAR('dim_date'[date_value]))
+				formatString: #,0
+				displayFolder: Orders
+				lineageTag: c0000001-0000-0000-0000-000000000009
+
+			measure 'Avg Ticket LY' =
+					
+					CALCULATE([Average Ticket], SAMEPERIODLASTYEAR('dim_date'[date_value]))
+				formatString: $#,0.00
+				displayFolder: Ticket
+				lineageTag: c0000001-0000-0000-0000-000000000010
+
+			measure 'Sales YoY%' = ```
+					
+					VAR __MaxYear =
+					    CALCULATE(
+					        MAX( dim_date[Year] ),
+					        ALL( dim_date )
+					    )
+					VAR __CurrentSales =
+					    CALCULATE(
+					        [Sales Amount],
+					        ALL( dim_date ),
+					        dim_date[Year] = __MaxYear
+					    )
+					VAR __LYSales =
+					    CALCULATE(
+					        [Sales Amount],
+					        ALL( dim_date ),
+					        dim_date[Year] = __MaxYear - 1
+					    )
+					VAR __Result =
+					IF(
+					    HASONEVALUE(dim_date[year]),
+					    DIVIDE([Sales Amount] - [Sales LY], ABS([Sales LY])),
+					    DIVIDE( __CurrentSales - __LYSales, ABS( __LYSales ) )
+					)
+					RETURN
+					    __Result
+					
+					```
+				formatString: +0.0%;-0.0%;0.0%
+				displayFolder: Sales
+				lineageTag: c0000001-0000-0000-0000-000000000011
+
+			measure 'Profit YoY %' =
+					
+					DIVIDE([Total Profit] - [Profit LY], ABS([Profit LY]))
+				formatString: +0.0%;-0.0%;0.0%
+				displayFolder: Profit
+				lineageTag: c0000001-0000-0000-0000-000000000012
+
+			measure 'Orders YoY %' =
+					
+					DIVIDE([# Orders] - [Orders LY], ABS([Orders LY]))
+				formatString: +0.0%;-0.0%;0.0%
+				displayFolder: Orders
+				lineageTag: c0000001-0000-0000-0000-000000000013
+
+			measure 'Avg Ticket YoY %' =
+					
+					DIVIDE([Average Ticket] - [Avg Ticket LY], ABS([Avg Ticket LY]))
+				formatString: +0.0%;-0.0%;0.0%
+				displayFolder: Ticket
+				lineageTag: c0000001-0000-0000-0000-000000000014
+
+			measure 'Profit Margin % YoY pp' =
+					VAR _marginLY =
+					    CALCULATE([Profit Margin %], SAMEPERIODLASTYEAR('dim_date'[date_value]))
+					RETURN
+					[Profit Margin %] - _marginLY
+				formatString: +0.0%;-0.0%;0.0%
+				displayFolder: Profit
+				lineageTag: c0000001-0000-0000-0000-000000000015
+
+			measure 'Avg Discount YoY pp' = ```
+					
+					VAR _discountLY =
+					CALCULATE(
+					    [Weighted Avg Discount %], 
+					    SAMEPERIODLASTYEAR('dim_date'[date_value])
+					)
+					RETURN
+					[Weighted Avg Discount %] - _discountLY
+					```
+				formatString: +0.0%;-0.0%;0.0%
+				displayFolder: Discount
+				lineageTag: c0000001-0000-0000-0000-000000000016
+
+			measure '# Active Customers' =
+					
+					DISTINCTCOUNT('fct_sales'[sk_customer])
+				formatString: #,0
+				displayFolder: Customers
+				lineageTag: c0000001-0000-0000-0000-000000000017
+
+			measure 'Card Total Sales' =
+					
+					HtmlKpiCard("TOTAL SALES", [Sales Amount], "money", [Sales YoY%], "percent", "vs last year", "dark", "true")
+				displayFolder: Cards
+				lineageTag: bd3ddf99-d077-47a7-9717-f7dcef576ede
+
+			measure 'Card Total Profit' =
+					
+					HtmlKpiCard("TOTAL PROFIT", [Total Profit], "money", [Profit YoY %], "percent", "vs last year", "light", "true")
+				displayFolder: Cards
+				lineageTag: b9248780-4a33-45ae-bf7a-a335c9ad806b
+
+			measure 'Card Profit Margin' =
+					
+					HtmlKpiCard("PROFIT MARGIN", [Profit Margin %], "percent", [Profit Margin % YoY pp], "percent", "vs last year", "light", "true")
+				displayFolder: Cards
+				lineageTag: 85ae1afd-fb04-4836-a158-aad7a3e8e419
+
+			measure RFM_Score = ```
+					
+					CALCULATE(
+					    [Customer Count],
+					    FILTER(
+					        dim_customer, 
+					        [RFM_Recency] >= MIN(AuxRecency[Min]) && 
+					        [RFM_Recency] <= MAX(AuxRecency[Max]) && 
+					        [RFM_Frequency] >= MIN(AuxFrequency[Min]) && 
+					        [RFM_Frequency] <= MAX(AuxFrequency[Max])
+					    )
+					)
+					```
+				formatString: 0
+				displayFolder: RFM
+				lineageTag: 3e6d5ceb-c905-49da-b79c-18db8ab7ee32
+
+			measure RFM_Recency =
+					
+					VAR _cutOffDate = MIN(MAX(dim_date[date_value]), TODAY())
+					VAR _Recency = DATEDIFF([Last Purchase], [Last Purchase All],  DAY)
+					RETURN _Recency
+				formatString: 0
+				displayFolder: RFM
+				lineageTag: f09e6a14-7349-4638-866f-7ffceb66ca3d
+
+			measure RFM_Frequency = ```
+					
+					CALCULATE(
+					    DISTINCTCOUNT(fct_sales[row_id]),
+					    DATESINPERIOD(dim_date[date_value], [Last Purchase All], -365, DAY)
+					)
+					
+					```
+				formatString: 0
+				displayFolder: RFM
+				lineageTag: 28173876-2581-47e4-a0e8-90a9ff7f1fde
+
+			measure 'Customer Count' = DISTINCTCOUNT(fct_sales[sk_customer])
+				formatString: 0
+				displayFolder: RFM
+				lineageTag: 8414216c-52d6-4163-bad0-9afdeb59a139
+
+			measure 'Last Purchase All' = ```
+					
+					    MAXX(
+					        ALL(fct_sales),
+					        DATE(
+					            VALUE(LEFT(FORMAT(fct_sales[sk_order_date], "00000000"), 4)),
+					            VALUE(MID(FORMAT(fct_sales[sk_order_date], "00000000"), 5, 2)),
+					            VALUE(RIGHT(FORMAT(fct_sales[sk_order_date], "00000000"), 2))
+					        )
+					    )
+					```
+				formatString: General Date
+				displayFolder: RFM
+				lineageTag: 5b11ac52-ff64-4491-9f5f-45016b0f83ea
+
+			measure 'Last Purchase' = ```
+					
+					    MAXX(
+					        fct_sales,
+					        DATE(
+					            VALUE(LEFT(FORMAT(fct_sales[sk_order_date], "00000000"), 4)),
+					            VALUE(MID(FORMAT(fct_sales[sk_order_date], "00000000"), 5, 2)),
+					            VALUE(RIGHT(FORMAT(fct_sales[sk_order_date], "00000000"), 2))
+					        )
+					    )
+					```
+				formatString: dd/mm/yyyy
+				displayFolder: RFM
+				lineageTag: 8cff3bdc-f878-4dc4-901b-6f2c899a0a49
+
+				annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+			measure RFM_MonetaryScore = ```
+					
+					CALCULATE(
+					    [Sales Amount],
+					    FILTER(
+					        dim_customer, 
+					        [RFM_Recency] >= MIN(AuxRecency[Min]) && 
+					        [RFM_Recency] <= MAX(AuxRecency[Max]) && 
+					        [RFM_Frequency] >= MIN(AuxFrequency[Min]) && 
+					        [RFM_Frequency] <= MAX(AuxFrequency[Max])
+					    )
+					)
+					```
+				formatString: $#,0.00
+				displayFolder: RFM
+				lineageTag: 10667ba6-a008-4601-b2e2-eabc3136f85d
+
+				annotation PBI_FormatHint = {"isCustom":true}
+
+			measure 'Card Orders' =
+					
+					HtmlKpiCard("ORDERS", [# Orders], "unit", [Orders YoY %], "percent", "vs last year", "light", "true")
+				displayFolder: Cards
+				lineageTag: 0a2122ee-6427-418e-9996-38e1d81d886f
+
+			measure 'Card Avg Order Value' =
+					
+					HtmlKpiCard("AVG ORDER VALUE", [Average Ticket], "money", [Avg Ticket YoY %], "percent", "vs last year", "light", "true")
+				displayFolder: Cards
+				lineageTag: ac0dd848-ece0-427c-9c7a-1e3dfbd04288
+
+			measure 'Card Avg Discount' =
+					
+					HtmlKpiCard("AVG DISCOUNT", [Weighted Avg Discount %], "percent", [Avg Discount YoY pp], "percent",  "weighted by sales", "light", "false")
+				displayFolder: Cards
+				lineageTag: 6a1ddf37-1fcb-4bae-9dde-bf3bc34fecf7
+
+			measure 'Card Active Customer' = ```
+					
+					HtmlKpiCard(
+					    "ACTIVE CUSTOMERS", 
+					    [# Active Customers], 
+					    "unit", 
+					    [Active Customers YoY %], 
+					    "percent", 
+					    "vs last year", 
+					    "dark", 
+					    "true"
+					)
+					```
+				displayFolder: Cards
+				lineageTag: c9117413-be97-4949-890f-6f260e7a387e
+
+			measure '# Active Customers LY' = ```
+					
+					CALCULATE(
+					    [# Active Customers], 
+					    SAMEPERIODLASTYEAR('dim_date'[date_value])
+					)
+					```
+				formatString: 0
+				displayFolder: Customers
+				lineageTag: 69f028b7-93cc-4aae-a118-37f62994480b
+
+			measure 'Active Customers YoY %' = ```
+					
+					VAR __Current = [# New Customers]
+					VAR __LY      = [# New Customers LY]
+					VAR __HasYearContext =
+					    HASONEVALUE( dim_date[Year] )
+					VAR __Result =
+					    IF(
+					        __HasYearContext,
+					        DIVIDE( __Current - __LY, ABS( __LY ) )
+					    )
+					RETURN
+					    __Result
+					
+					```
+				displayFolder: Customers
+				lineageTag: 95913d95-299f-4fa2-97ed-9429a40cccc6
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Top 10 Products Sales' =
+					
+					VAR __Top10Names =
+					    TOPN(
+					        10,
+					        ALL( dim_product[product_name] ),
+					        [Sales Amount],
+					        DESC
+					    )
+					VAR __Result =
+					    CALCULATE(
+					        [Sales Amount],
+					        KEEPFILTERS( __Top10Names )
+					    )
+					RETURN
+					    __Result
+				displayFolder: Sales
+				lineageTag: 44f5818e-c2c0-42df-9520-f24822f08524
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Top 10 Products Profit' =
+					
+					VAR __Top10Names =
+					    TOPN(
+					        10,
+					        ALL( dim_product[product_name] ),
+					        [Total Profit],
+					        DESC
+					    )
+					VAR __Result =
+					    CALCULATE(
+					        [Total Profit],
+					        KEEPFILTERS( __Top10Names )
+					    )
+					RETURN
+					    __Result
+				displayFolder: Profit
+				lineageTag: 6f8eb565-7ab8-47d4-a664-642c48bfef04
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure '# New Customers' =
+					
+					
+					VAR _periodStart =
+					IF(
+					    HASONEVALUE(dim_date[year]),
+					    MIN('dim_date'[date_value]),
+					    CALCULATE(
+					        MIN('dim_date'[date_value]),
+					        dim_date[year] = MAX(dim_date[year])
+					    )
+					)
+					VAR _existingBeforePeriod =
+					CALCULATETABLE(
+					    VALUES( 'fct_sales'[sk_customer] ),
+					    FILTER( ALL( 'dim_date' ), 'dim_date'[date_value] < _periodStart ),
+					    ALL( 'fct_sales' )
+					)
+					RETURN
+					CALCULATE(
+					    DISTINCTCOUNT( 'fct_sales'[sk_customer] ),
+					    NOT 'fct_sales'[sk_customer] IN _existingBeforePeriod
+					) + 0
+				formatString: 0
+				displayFolder: Customers
+				lineageTag: 5e77be62-130a-4e22-9b10-78f05678205f
+
+			measure 'Retention Rate %' =
+					
+					VAR __CurrentCustomers =
+					    VALUES( fct_sales[sk_customer] )
+					
+					VAR __PreviousPeriodCustomers =
+					    CALCULATETABLE(
+					        VALUES( fct_sales[sk_customer] ),
+					        DATEADD( dim_date[date_value], -1, MONTH )
+					    )
+					
+					VAR __RetainedCustomers =
+					    INTERSECT( __CurrentCustomers, __PreviousPeriodCustomers )
+					
+					VAR __RetainedCount =
+					    COUNTROWS( __RetainedCustomers )
+					
+					VAR __PreviousCount =
+					    COUNTROWS( __PreviousPeriodCustomers )
+					
+					VAR __Result =
+					    DIVIDE( __RetainedCount, __PreviousCount )
+					
+					RETURN
+					    __Result
+				formatString: 0.00%;-0.00%;0.00%
+				displayFolder: Customers
+				lineageTag: 0e43d8c7-5456-48ac-ad5a-0f1225e7cca1
+
+			measure 'Sales LY' =
+					
+					CALCULATE([Sales Amount], SAMEPERIODLASTYEAR('dim_date'[date_value]))
+				displayFolder: Sales
+				lineageTag: ac6f3e8b-3100-43f5-a829-0eb711d94dcf
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Profit LY' =
+					
+					CALCULATE([Total Profit], SAMEPERIODLASTYEAR('dim_date'[date_value]))
+				displayFolder: Profit
+				lineageTag: 8ddf5524-0628-4dc5-82e4-18f82bd06a2b
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			measure 'Card New Customer' = ```
+					
+					HtmlKpiCard(
+					    "ACTIVE CUSTOMERS", 
+					    [# New Customers], 
+					    "unit", 
+					    [Active Customers YoY %], 
+					    "percent", 
+					    "vs last year", 
+					    "dark", 
+					    "true"
+					)
+					```
+				displayFolder: Cards
+				lineageTag: f9c2c38e-a703-4dec-8296-34f3db0dec63
+
+			measure '# New Customers LY' =
+					
+					VAR __MaxYear =
+					    CALCULATE( MAX( dim_date[year] ), ALL( dim_date ) )
+					
+					VAR __PeriodStart =
+					    IF(
+					        HASONEVALUE( dim_date[year] ),
+					        MIN( dim_date[date_value] ),
+					        CALCULATE(
+					            MIN( dim_date[date_value] ),
+					            dim_date[year] = MAX( dim_date[year] )
+					        )
+					    )
+					VAR __PeriodEnd =
+					    IF(
+					        HASONEVALUE( dim_date[year] ),
+					        MAX( dim_date[date_value] ),
+					        CALCULATE(
+					            MAX( dim_date[date_value] ),
+					            dim_date[year] = MAX( dim_date[year] )
+					        )
+					    )
+					
+					VAR __LYStart =
+					    DATE( YEAR( __PeriodStart ) - 1, MONTH( __PeriodStart ), DAY( __PeriodStart ) )
+					VAR __LYEnd =
+					    DATE( YEAR( __PeriodEnd ) - 1, MONTH( __PeriodEnd ), DAY( __PeriodEnd ) )
+					
+					VAR __ExistingBeforeLY =
+					    CALCULATETABLE(
+					        VALUES( fct_sales[sk_customer] ),
+					        FILTER( ALL( dim_date ), dim_date[date_value] < __LYStart ),
+					        ALL( fct_sales )
+					    )
+					VAR __Result =
+					    CALCULATE(
+					        DISTINCTCOUNT( fct_sales[sk_customer] ),
+					        FILTER(
+					            ALL( dim_date ),
+					            dim_date[date_value] >= __LYStart
+					                && dim_date[date_value] <= __LYEnd
+					        ),
+					        ALL( fct_sales ),
+					        NOT fct_sales[sk_customer] IN __ExistingBeforeLY
+					    ) + 0
+					RETURN
+					    __Result
+				formatString: 0
+				displayFolder: Customers
+				lineageTag: 9164f1a3-4939-4c4d-afc6-bcf37e4c2c47
+
+			column Value
+				isHidden
+				lineageTag: eac73de5-0337-4106-88b1-07b2e3cf3355
+				summarizeBy: none
+				isNameInferred
+				sourceColumn: [Value]
+
+				annotation SummarizationSetBy = Automatic
+
+			partition 'DAX Measures' = calculated
+				mode: import
+				source = {""}
+
+			annotation PBI_Id = 37b8a2b17f5a4476b3d0a28a18819954
+
+		table AuxFrequency
+			lineageTag: df5443fd-3a93-47ea-9c20-7e48a878b651
+
+			column Frequency
+				formatString: 0
+				lineageTag: 263de316-aff7-4d01-bf80-f72154cbb422
+				summarizeBy: sum
+				isNameInferred
+				sourceColumn: [Frequency]
+
+				annotation SummarizationSetBy = Automatic
+
+			column Min
+				formatString: 0
+				lineageTag: 70ee509e-a417-480f-9e7c-ac1ccfafd36a
+				summarizeBy: sum
+				isNameInferred
+				sourceColumn: [Min]
+
+				annotation SummarizationSetBy = Automatic
+
+			column Max
+				formatString: 0
+				lineageTag: db51320f-99f2-4309-9941-848d1f7683ad
+				summarizeBy: sum
+				isNameInferred
+				sourceColumn: [Max]
+
+				annotation SummarizationSetBy = Automatic
+
+			partition AuxFrequency = calculated
+				mode: import
+				source =
+						
+						DATATABLE(
+						    "Frequency", INTEGER,
+						    "Min", INTEGER,
+						    "Max", INTEGER,
+						    {
+						        { 5, 16, 9999999 },
+						        { 4, 11, 15 },
+						        { 3, 6, 10 },
+						        { 2,  2, 5 },
+						        { 1,  0,  1 }
+						    }
+						)
+
+			annotation PBI_Id = 48860c30855149b5b29b51e501e94ab5
+
+		table AuxRecency
+			lineageTag: ca51d94f-f87d-4738-b037-048e7391c0cc
+
+			column Recency
+				formatString: 0
+				lineageTag: 55800f66-3ef7-4d32-a17d-48ba5e55c45d
+				summarizeBy: sum
+				isNameInferred
+				sourceColumn: [Recency]
+
+				annotation SummarizationSetBy = Automatic
+
+			column Min
+				formatString: 0
+				lineageTag: 653843d9-fd6c-471a-9d71-981158767a55
+				summarizeBy: sum
+				isNameInferred
+				sourceColumn: [Min]
+
+				annotation SummarizationSetBy = Automatic
+
+			column Max
+				formatString: 0
+				lineageTag: d6e6a539-11b5-43c5-bc52-f999573f298d
+				summarizeBy: sum
+				isNameInferred
+				sourceColumn: [Max]
+
+				annotation SummarizationSetBy = Automatic
+
+			partition AuxRecency = calculated
+				mode: import
+				source =
+						
+						DATATABLE(
+						    "Recency", INTEGER,
+						    "Min", INTEGER,
+						    "Max", INTEGER,
+						    {
+						        { 5,  0,   70 },
+						        { 4,  71,  140 },
+						        { 3, 141,  210 },
+						        { 2, 211,  270 },
+						        { 1, 271, 999999 }
+						    }
+						)
+
+			annotation PBI_Id = 02e5b2b929c5436c9e812920a6b364dd
+
+		relationship AutoDetected_9570eaa9-7075-435c-9ee6-09c8b43573f6
+			fromColumn: fct_sales.sk_customer
+			toColumn: dim_customer.sk_customer
+
+		relationship AutoDetected_908fee2e-8641-4aa5-b748-b2a9cfe9d6b0
+			fromColumn: fct_sales.sk_location
+			toColumn: dim_location.sk_location
+
+		relationship AutoDetected_72437f3b-eec1-4b99-a26c-03b48d5e37f2
+			fromColumn: fct_sales.sk_product
+			toColumn: dim_product.sk_product
+
+		relationship 07645e62-48bf-a3eb-b7e2-49eb50743b87
+			fromColumn: fct_sales.sk_order_date
+			toColumn: dim_date.sk_date
+
+		relationship fe13d6e2-c8f7-4ee6-a320-48b4a8c8c6a4
+			isActive: false
+			fromColumn: fct_sales.sk_ship_date
+			toColumn: dim_date.sk_date
+
+		cultureInfo en-US
+
+			linguisticMetadata = {"Version":"4.1.0","Language":"en-US","Entities":{"dim_customer":{"Definition":{"Binding":{"ConceptualEntity":"dim_customer"}},"State":"Generated","Terms":[{"dim customer":{"State":"Generated"}},{"dim_customer":{"Type":"Noun","State":"Generated","Weight":0.99}},{"customer":{"State":"Generated","Weight":0.97}},{"dim client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"dim consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"dim user":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"dim buyer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"dim patron":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"dim purchaser":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"dim shopper":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"user":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}}]},"dim_customer.sk_customer":{"Definition":{"Binding":{"ConceptualEntity":"dim_customer","ConceptualProperty":"sk_customer"}},"State":"Generated","Terms":[{"sk customer":{"State":"Generated"}},{"sk_customer":{"Type":"Noun","State":"Generated","Weight":0.99}},{"customer":{"State":"Generated","Weight":0.97}},{"sk client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk user":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk buyer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk patron":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk purchaser":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk shopper":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"user":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}}]},"dim_customer.customer_id":{"Definition":{"Binding":{"ConceptualEntity":"dim_customer","ConceptualProperty":"customer_id"}},"State":"Generated","Terms":[{"customer id":{"State":"Generated"}},{"id":{"State":"Generated","Weight":0.97}},{"customer_id":{"Type":"Noun","State":"Generated","Weight":0.99}},{"customer":{"State":"Generated","Weight":0.97}},{"customer identification":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"customer identity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"customer identifier":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"user":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"buyer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"patron":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"purchaser":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"shopper":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}}],"NameType":"Identifier"},"dim_customer.customer_name":{"Definition":{"Binding":{"ConceptualEntity":"dim_customer","ConceptualProperty":"customer_name"}},"State":"Generated","Terms":[{"customer name":{"State":"Generated"}},{"name":{"State":"Generated","Weight":0.97}},{"customer_name":{"Type":"Noun","State":"Generated","Weight":0.99}},{"customer":{"State":"Generated","Weight":0.97}},{"client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"user":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"buyer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"patron":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"purchaser":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"shopper":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"customer nickname":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"customer title":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"customer label":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}],"NameType":"Name"},"dim_customer.segment":{"Definition":{"Binding":{"ConceptualEntity":"dim_customer","ConceptualProperty":"segment"}},"State":"Generated","Terms":[{"segment":{"State":"Generated"}},{"division":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"subdivision":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"section":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"sector":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"bit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"fragment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"part":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"piece":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"portion":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"slice":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}}]},"dim_customer.load_datetime":{"Definition":{"Binding":{"ConceptualEntity":"dim_customer","ConceptualProperty":"load_datetime"}},"State":"Generated","Terms":[{"load datetime":{"State":"Generated"}},{"load_datetime":{"Type":"Noun","State":"Generated","Weight":0.99}},{"date":{"State":"Generated","Weight":0.7}}],"SemanticType":"Time"},"dim_customer.update_datetime":{"Definition":{"Binding":{"ConceptualEntity":"dim_customer","ConceptualProperty":"update_datetime"}},"State":"Generated","Terms":[{"update datetime":{"State":"Generated"}},{"update_datetime":{"Type":"Noun","State":"Generated","Weight":0.99}},{"date":{"State":"Generated","Weight":0.7}}],"SemanticType":"Time"},"dim_date":{"Definition":{"Binding":{"ConceptualEntity":"dim_date"}},"State":"Generated","Terms":[{"dim date":{"State":"Generated"}},{"dim_date":{"Type":"Noun","State":"Generated","Weight":0.99}},{"dim moment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"dim period":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}]},"dim_date.sk_date":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"sk_date"}},"State":"Generated","Terms":[{"sk date":{"State":"Generated"}},{"sk_date":{"Type":"Noun","State":"Generated","Weight":0.99}},{"sk moment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk period":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}]},"dim_date.date_value":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"date_value"}},"State":"Generated","Terms":[{"date value":{"State":"Generated"}},{"date_value":{"Type":"Noun","State":"Generated","Weight":0.99}},{"date":{"State":"Generated","Weight":0.7}},{"value":{"State":"Generated","Weight":0.97}},{"moment value":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"period value":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"date assessment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"assessment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"date worth":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"date price":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"date cost":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"date charge":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"date rate":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"worth":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}}],"SemanticType":"Time"},"dim_date.year":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"year"}},"State":"Generated","Terms":[{"year":{"State":"Generated"}},{"yr":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}}],"SemanticType":"Time"},"dim_date.quarter":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"quarter"}},"State":"Generated","Terms":[{"quarter":{"State":"Generated"}},{"qtr":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.818}}]},"dim_date.month":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"month"}},"State":"Generated","Terms":[{"month":{"State":"Generated"}},{"mth":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}}]},"dim_date.month_name":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"month_name"}},"State":"Generated","Terms":[{"month name":{"State":"Generated"}},{"month_name":{"Type":"Noun","State":"Generated","Weight":0.99}},{"month nickname":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"month title":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"month label":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"month tag":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"mth name":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"Month":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}]},"dim_date.day":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"day"}},"State":"Generated","Terms":[{"day":{"State":"Generated"}}]},"dim_date.day_of_week":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"day_of_week"}},"State":"Generated","Terms":[{"day of week":{"State":"Generated"}},{"day_of_week":{"Type":"Noun","State":"Generated","Weight":0.99}}]},"dim_date.day_name":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"day_name"}},"State":"Generated","Terms":[{"day name":{"State":"Generated"}},{"day_name":{"Type":"Noun","State":"Generated","Weight":0.99}},{"day nickname":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"day title":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"day label":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"day tag":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}]},"dim_date.week_of_year":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"week_of_year"}},"State":"Generated","Terms":[{"week of year":{"State":"Generated"}},{"week_of_year":{"Type":"Noun","State":"Generated","Weight":0.99}},{"week of yr":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.609}}]},"dim_date.is_weekend":{"Definition":{"Binding":{"ConceptualEntity":"dim_date","ConceptualProperty":"is_weekend"}},"State":"Generated","Terms":[{"is weekend":{"State":"Generated"}},{"is_weekend":{"Type":"Noun","State":"Generated","Weight":0.99}},{"weekend":{"State":"Generated","Weight":0.97}}]},"dim_location":{"Definition":{"Binding":{"ConceptualEntity":"dim_location"}},"State":"Generated","Terms":[{"dim location":{"State":"Generated"}},{"dim_location":{"Type":"Noun","State":"Generated","Weight":0.99}},{"location":{"State":"Generated","Weight":0.97}},{"dim locality":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"dim placement":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"dim scene":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"dim venue":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"locality":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"placement":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"scene":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"venue":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"dim address":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"dim place":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}]},"dim_location.sk_location":{"Definition":{"Binding":{"ConceptualEntity":"dim_location","ConceptualProperty":"sk_location"}},"State":"Generated","Terms":[{"sk location":{"State":"Generated"}},{"sk_location":{"Type":"Noun","State":"Generated","Weight":0.99}},{"location":{"State":"Generated","Weight":0.97}},{"sk locality":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk placement":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk scene":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk venue":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"locality":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"placement":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"scene":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"venue":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"sk address":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"sk place":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}]},"dim_location.postal_code":{"Definition":{"Binding":{"ConceptualEntity":"dim_location","ConceptualProperty":"postal_code"}},"State":"Generated","Terms":[{"postal code":{"State":"Generated"}},{"postal_code":{"Type":"Noun","State":"Generated","Weight":0.99}},{"postal id":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"postal key":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}]},"dim_location.city":{"Definition":{"Binding":{"ConceptualEntity":"dim_location","ConceptualProperty":"city"}},"State":"Generated","Terms":[{"city":{"State":"Generated"}},{"metropolis":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"municipality":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"town":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"metropolitan":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}}]},"dim_location.state":{"Definition":{"Binding":{"ConceptualEntity":"dim_location","ConceptualProperty":"state"}},"State":"Generated","Terms":[{"state":{"State":"Generated"}},{"province":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"territory":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"nation":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"condition":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}}]},"dim_location.region":{"Definition":{"Binding":{"ConceptualEntity":"dim_location","ConceptualProperty":"region"}},"State":"Generated","Terms":[{"region":{"State":"Generated"}},{"province":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"area":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"district":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"section":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"zone":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"continent":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"Region - State - City":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}]},"dim_location.country":{"Definition":{"Binding":{"ConceptualEntity":"dim_location","ConceptualProperty":"country"}},"State":"Generated","Terms":[{"country":{"State":"Generated"}},{"nation":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}}]},"dim_location.load_datetime":{"Definition":{"Binding":{"ConceptualEntity":"dim_location","ConceptualProperty":"load_datetime"}},"State":"Generated","Terms":[{"load datetime":{"State":"Generated"}},{"load_datetime":{"Type":"Noun","State":"Generated","Weight":0.99}},{"date":{"State":"Generated","Weight":0.7}}],"SemanticType":"Time"},"dim_location.update_datetime":{"Definition":{"Binding":{"ConceptualEntity":"dim_location","ConceptualProperty":"update_datetime"}},"State":"Generated","Terms":[{"update datetime":{"State":"Generated"}},{"update_datetime":{"Type":"Noun","State":"Generated","Weight":0.99}},{"date":{"State":"Generated","Weight":0.7}}],"SemanticType":"Time"},"dim_product":{"Definition":{"Binding":{"ConceptualEntity":"dim_product"}},"State":"Generated","Terms":[{"dim product":{"State":"Generated"}},{"dim_product":{"Type":"Noun","State":"Generated","Weight":0.99}},{"product":{"State":"Generated","Weight":0.97}},{"dim artifact":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"artifact":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"dim item":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"dim merchandise":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"dim produce":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"item":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"merchandise":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"produce":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}}]},"dim_product.sk_product":{"Definition":{"Binding":{"ConceptualEntity":"dim_product","ConceptualProperty":"sk_product"}},"State":"Generated","Terms":[{"sk product":{"State":"Generated"}},{"sk_product":{"Type":"Noun","State":"Generated","Weight":0.99}},{"product":{"State":"Generated","Weight":0.97}},{"sk artifact":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"artifact":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"sk item":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"sk merchandise":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"sk produce":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"item":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"merchandise":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"produce":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}}]},"dim_product.product_id":{"Definition":{"Binding":{"ConceptualEntity":"dim_product","ConceptualProperty":"product_id"}},"State":"Generated","Terms":[{"product id":{"State":"Generated"}},{"id":{"State":"Generated","Weight":0.97}},{"product_id":{"Type":"Noun","State":"Generated","Weight":0.99}},{"product":{"State":"Generated","Weight":0.97}},{"product identification":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"product identity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"product identifier":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"artifact":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"product credential":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"item":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"merchandise":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"produce":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"artifact id":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"item id":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}}],"NameType":"Identifier"},"dim_product.product_name":{"Definition":{"Binding":{"ConceptualEntity":"dim_product","ConceptualProperty":"product_name"}},"State":"Generated","Terms":[{"product name":{"State":"Generated"}},{"name":{"State":"Generated","Weight":0.97}},{"product_name":{"Type":"Noun","State":"Generated","Weight":0.99}},{"product":{"State":"Generated","Weight":0.97}},{"artifact":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"product nickname":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"product title":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"product label":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"product tag":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"item":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"merchandise":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"produce":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"artifact name":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"item name":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}}],"NameType":"Name"},"dim_product.category":{"Definition":{"Binding":{"ConceptualEntity":"dim_product","ConceptualProperty":"category"}},"State":"Generated","Terms":[{"category":{"State":"Generated"}},{"classification":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"class":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"type":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"grouping":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"kind":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}}]},"dim_product.sub_category":{"Definition":{"Binding":{"ConceptualEntity":"dim_product","ConceptualProperty":"sub_category"}},"State":"Generated","Terms":[{"sub category":{"State":"Generated"}},{"sub_category":{"Type":"Noun","State":"Generated","Weight":0.99}},{"sub classification":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sub class":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"sub group":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"sub type":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"sub grouping":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"sub kind":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}]},"dim_product.load_datetime":{"Definition":{"Binding":{"ConceptualEntity":"dim_product","ConceptualProperty":"load_datetime"}},"State":"Generated","Terms":[{"load datetime":{"State":"Generated"}},{"load_datetime":{"Type":"Noun","State":"Generated","Weight":0.99}},{"date":{"State":"Generated","Weight":0.7}}],"SemanticType":"Time"},"dim_product.update_datetime":{"Definition":{"Binding":{"ConceptualEntity":"dim_product","ConceptualProperty":"update_datetime"}},"State":"Generated","Terms":[{"update datetime":{"State":"Generated"}},{"update_datetime":{"Type":"Noun","State":"Generated","Weight":0.99}},{"date":{"State":"Generated","Weight":0.7}}],"SemanticType":"Time"},"fct_sale":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales"}},"State":"Generated","Terms":[{"fct sale":{"State":"Generated"}},{"fct_sales":{"Type":"Noun","State":"Generated","Weight":0.99}},{"fct auction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"fct transaction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.475}},{"fct deal":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.461}},{"fct trade":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.461}},{"fct vending":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.461}},{"fct retailing":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.461}},{"fct selling":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.461}}]},"fct_sale.row_id":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"row_id"}},"State":"Generated","Terms":[{"row id":{"State":"Generated"}},{"row_id":{"Type":"Noun","State":"Generated","Weight":0.99}},{"row":{"State":"Generated","Weight":0.97}},{"row identification":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"row identity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"row identifier":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"row credential":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"line id":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}}]},"fct_sale.order_id":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"order_id"}},"State":"Generated","Terms":[{"order id":{"State":"Generated"}},{"order_id":{"Type":"Noun","State":"Generated","Weight":0.99}},{"order":{"State":"Generated","Weight":0.97}},{"order identification":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"order identity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"order identifier":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"order credential":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"instruction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"direction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"edict":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"command":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"directive":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"demand":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}}]},"fct_sale.sk_customer":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"sk_customer"}},"State":"Generated","Visibility":{"Value":"Hidden"},"Terms":[{"sk customer":{"State":"Generated"}},{"sk_customer":{"Type":"Noun","State":"Generated","Weight":0.99}},{"customer":{"State":"Generated","Weight":0.97}},{"sk client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk user":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk buyer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk patron":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk purchaser":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk shopper":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"user":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}}]},"fct_sale.sk_product":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"sk_product"}},"State":"Generated","Visibility":{"Value":"Hidden"},"Terms":[{"sk product":{"State":"Generated"}},{"sk_product":{"Type":"Noun","State":"Generated","Weight":0.99}},{"product":{"State":"Generated","Weight":0.97}},{"sk artifact":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"artifact":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"sk item":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"sk merchandise":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"sk produce":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"item":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"merchandise":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}},{"produce":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.714}}]},"fct_sale.sk_location":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"sk_location"}},"State":"Generated","Visibility":{"Value":"Hidden"},"Terms":[{"sk location":{"State":"Generated"}},{"sk_location":{"Type":"Noun","State":"Generated","Weight":0.99}},{"location":{"State":"Generated","Weight":0.97}},{"sk locality":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk placement":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk scene":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk venue":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"locality":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"placement":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"scene":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"venue":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.736}},{"sk address":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"sk place":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}]},"fct_sale.sk_order_date":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"sk_order_date"}},"State":"Generated","Visibility":{"Value":"Hidden"},"Terms":[{"sk order date":{"State":"Generated"}},{"sk_order_date":{"Type":"Noun","State":"Generated","Weight":0.99}},{"order date":{"State":"Generated","Weight":0.97}},{"sk order moment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"order moment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk order period":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.739}},{"order period":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}]},"fct_sale.sk_ship_date":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"sk_ship_date"}},"State":"Generated","Terms":[{"sk ship date":{"State":"Generated"}},{"sk_ship_date":{"Type":"Noun","State":"Generated","Weight":0.99}},{"ship date":{"State":"Generated","Weight":0.97}},{"sk ship moment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"ship moment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"sk ship period":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.739}},{"ship period":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}}]},"fct_sale.ship_mode":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"ship_mode"}},"State":"Generated","Terms":[{"ship mode":{"State":"Generated"}},{"ship_mode":{"Type":"Noun","State":"Generated","Weight":0.99}},{"mode":{"State":"Generated","Weight":0.97}},{"ship manner":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"ship method":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"ship genre":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"manner":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"method":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"genre":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"ship style":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"ship mean":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"ship approach":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"ship type":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}}]},"fct_sale.quantity":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"quantity"}},"State":"Generated","Terms":[{"quantity":{"State":"Generated"}},{"extent":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"magnitude":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"size":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"capacity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"mass":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}}]},"fct_sale.sale":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"sales"}},"State":"Generated","Terms":[{"sale":{"State":"Generated"}},{"auction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"transaction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.466}},{"deal":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.452}},{"trade":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.452}},{"vending":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.452}},{"retailing":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.452}},{"selling":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.452}}]},"fct_sale.discount":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"discount"}},"State":"Generated","Terms":[{"discount":{"State":"Generated"}},{"reduction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"markdown":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"concession":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"deduction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"rebate":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}}]},"fct_sale.profit":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"profit"}},"State":"Generated","Terms":[{"profit":{"State":"Generated"}},{"income":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"revenue":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"turnover":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"return":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"yield":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"advantage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.452}},{"gain":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.452}},{"benefit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.452}},{"use":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.452}},{"reward":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.452}}]},"fct_sale.sale_with_discount":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"sales_with_discount"}},"State":"Generated","Terms":[{"sale with discount":{"State":"Generated"}},{"sales_with_discount":{"Type":"Noun","State":"Generated","Weight":0.99}},{"auction with discount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"transaction with discount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.482}},{"deal with discount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}},{"trade with discount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}},{"vending with discount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}},{"retailing with discount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}},{"selling with discount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}}]},"fct_sale.profit_margin":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"profit_margin"}},"State":"Generated","Terms":[{"profit margin":{"State":"Generated"}},{"profit_margin":{"Type":"Noun","State":"Generated","Weight":0.99}},{"profit boundary":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"profit perimeter":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"profit periphery":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"profit border":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"profit brim":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"profit sideline":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"profit edge":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"profit verge":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"profit fringe":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"profit side":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}}]},"fct_sale.is_discount_anomaly":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"is_discount_anomaly"}},"State":"Generated","Terms":[{"is discount anomaly":{"State":"Generated"}},{"is_discount_anomaly":{"Type":"Noun","State":"Generated","Weight":0.99}},{"anomaly":{"State":"Generated","Weight":0.97}},{"discount anomaly":{"State":"Generated","Weight":0.97}},{"is discount irregularity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"is discount incongruity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"is discount variance":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"is discount glitch":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"is discount abnormality":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"is discount inconsistency":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"discount irregularity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"discount incongruity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"discount variance":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"discount glitch":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}}]},"fct_sale.load_datetime":{"Definition":{"Binding":{"ConceptualEntity":"fct_sales","ConceptualProperty":"load_datetime"}},"State":"Generated","Terms":[{"load datetime":{"State":"Generated"}},{"load_datetime":{"Type":"Noun","State":"Generated","Weight":0.99}},{"date":{"State":"Generated","Weight":0.7}}],"SemanticType":"Time"},"DAX_measure":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures"}},"State":"Generated","Terms":[{"DAX measure":{"State":"Generated"}},{"measure":{"State":"Generated","Weight":0.97}},{"dax degree":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"dax quantity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"dax quota":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"dax extent":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"degree":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"quota":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"extent":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"dax amount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"dax portion":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"dax ration":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}}]},"DAX_measure.value":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Value"}},"State":"Generated","Visibility":{"Value":"Hidden"},"Terms":[{"value":{"State":"Generated"}},{"assessment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"worth":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"price":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"cost":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"charge":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"rate":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"importance":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.466}},{"significance":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.466}},{"usefulness":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.466}},{"consequence":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.466}}]},"DAX_measure.sales_amount":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Sales Amount"}},"State":"Generated","Terms":[{"sales amount":{"State":"Generated"}},{"sales":{"State":"Generated","Weight":0.97}},{"sale amount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"sale quantity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"sale volume":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"sale expanse":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"sale extent":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"sale sum":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"sale total":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"sale aggregate":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}}]},"DAX_measure.total_profit":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Total Profit"}},"State":"Generated","Terms":[{"total profit":{"State":"Generated"}},{"aggregate profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"overall profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"total income":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"total revenue":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"total turnover":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"total return":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"total yield":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"total advantage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.461}},{"total gain":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.461}},{"total benefit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.461}},{"Profit":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}]},"DAX_measure.orders":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"# Orders"}},"State":"Generated","Terms":[{"# orders":{"State":"Generated"}},{"no order":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"num order":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"number order":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"# instruction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"# guideline":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"# preparation":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"# direction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"# command":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"# tip":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"# briefing":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"ORDERS":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}]},"DAX_measure.profit_margin_":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Profit Margin %"}},"State":"Generated","Terms":[{"profit margin %":{"State":"Generated"}},{"profit margin percentage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"profit margin pct":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.739}},{"MARGIN":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}},{"PROFIT":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}]},"DAX_measure.average_ticket":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Average Ticket"}},"State":"Generated","Terms":[{"average ticket":{"State":"Generated"}},{"ticket":{"State":"Generated","Weight":0.97}},{"average coupon":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"coupon":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"average permit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"average voucher":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"average receipt":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"permit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"voucher":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"receipt":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"average marker":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.475}},{"average sticker":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.475}},{"AOV":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}]},"DAX_measure.weighted_avg_discount_":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Weighted Avg Discount %"}},"State":"Generated","Terms":[{"weighted avg discount %":{"State":"Generated"}},{"weighted avg discount percentage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.771}},{"weighted avg discount pct":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.748}},{"weighted average discount %":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}}]},"DAX_measure.orders_LY":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Orders LY"}},"State":"Generated","Terms":[{"orders LY":{"State":"Generated"}},{"LY":{"State":"Generated","Weight":0.97}}]},"DAX_measure.avg_ticket_LY":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Avg Ticket LY"}},"State":"Generated","Terms":[{"avg ticket LY":{"State":"Generated"}},{"average ticket ly":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}}]},"DAX_measure.sales_YoY":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Sales YoY%"}},"State":"Generated","Terms":[{"sales YoY%":{"State":"Generated"}},{"sale yoy percentage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"sale yoy pct":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.739}},{"sale yoy%":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}}]},"DAX_measure.profit_YoY_":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Profit YoY %"}},"State":"Generated","Terms":[{"profit YoY %":{"State":"Generated"}},{"profit yoy percentage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"profit yoy pct":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.739}}]},"DAX_measure.orders_YoY_":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Orders YoY %"}},"State":"Generated","Terms":[{"orders YoY %":{"State":"Generated"}},{"order yoy percentage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"order yoy pct":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.739}}]},"DAX_measure.avg_ticket_YoY_":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Avg Ticket YoY %"}},"State":"Generated","Terms":[{"avg ticket YoY %":{"State":"Generated"}},{"avg ticket yoy percentage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.771}},{"avg ticket yoy pct":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.748}},{"average ticket yoy %":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}}]},"DAX_measure.profit_margin__YoY_pp":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Profit Margin % YoY pp"}},"State":"Generated","Terms":[{"profit margin % YoY pp":{"State":"Generated"}},{"profit margin percentage yoy pp":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.624}},{"profit margin pct yoy pp":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.605}}]},"DAX_measure.avg_discount_YoY_pp":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Avg Discount YoY pp"}},"State":"Generated","Terms":[{"avg discount YoY pp":{"State":"Generated"}},{"average discount yoy pp":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}}]},"DAX_measure.active_customers":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"# Active Customers"}},"State":"Generated","Terms":[{"# active customers":{"State":"Generated"}},{"no active customer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"num active customer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"number active customer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"# active clientele":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"# active patron":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"# active client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"# active consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"# active punter":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"# active regular":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"# active custom":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}}]},"DAX_measure.top_10_products_profit":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Top 10 Products Profit"}},"State":"Generated","Terms":[{"top 10 products profit":{"State":"Generated"}},{"products profit":{"State":"Generated","Weight":0.97}},{"10 products profit":{"State":"Generated","Weight":0.97}},{"top 10 artifact profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.617}},{"10 artifact profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.609}},{"artifact profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"best 10 product profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"first 10 product profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"leading 10 product profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"maximum 10 product profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"peak 10 product profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"upper 10 product profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"top 10 item profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}}]},"DAX_measure.top_10_products_sales":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Top 10 Products Sales"}},"State":"Generated","Terms":[{"top 10 products sales":{"State":"Generated"}},{"sales":{"State":"Generated","Weight":0.97}},{"products sales":{"State":"Generated","Weight":0.97}},{"10 products sales":{"State":"Generated","Weight":0.97}},{"top 10 product sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.748}},{"10 product sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.739}},{"product sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"top 10 artifact sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.617}},{"10 artifact sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.609}},{"artifact sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"best 10 product sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"first 10 product sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"leading 10 product sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"maximum 10 product sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}}]},"DAX_measure.card_total_sales":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Card Total Sales"}},"State":"Generated","Terms":[{"card total sales":{"State":"Generated"}},{"sales":{"State":"Generated","Weight":0.97}},{"total sales":{"State":"Generated","Weight":0.97}},{"card total sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.739}},{"total sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"card aggregate sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"card overall sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"aggregate sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"overall sale":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}}]},"DAX_measure.card_total_profit":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Card Total Profit"}},"State":"Generated","Terms":[{"card total profit":{"State":"Generated"}},{"card aggregate profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"card overall profit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"card total income":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"card total revenue":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"card total turnover":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"card total return":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"card total yield":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"card total advantage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}},{"card total gain":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}},{"card total benefit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}}]},"DAX_measure.card_profit_margin":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Card Profit Margin"}},"State":"Generated","Terms":[{"card profit margin":{"State":"Generated"}},{"card profit boundary":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"card profit perimeter":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"card profit periphery":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"card profit border":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"card profit brim":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"card profit sideline":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"card profit edge":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"card profit verge":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"card profit fringe":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"card profit side":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}}]},"DAX_measure.RFM_score":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"RFM_Score"}},"State":"Generated","Terms":[{"RFM score":{"State":"Generated"}},{"RFM_Score":{"Type":"Noun","State":"Generated","Weight":0.99}},{"score":{"State":"Generated","Weight":0.97}},{"rfm notch":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"rfm slash":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"rfm groove":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"rfm nick":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"rfm cut":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"rfm mark":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"notch":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"slash":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"groove":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}},{"nick":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}}]},"DAX_measure.RFM_recency":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"RFM_Recency"}},"State":"Generated","Terms":[{"RFM recency":{"State":"Generated"}},{"RFM_Recency":{"Type":"Noun","State":"Generated","Weight":0.99}},{"RECENCY":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}]},"DAX_measure.RFM_frequency":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"RFM_Frequency"}},"State":"Generated","Terms":[{"RFM frequency":{"State":"Generated"}},{"RFM_Frequency":{"Type":"Noun","State":"Generated","Weight":0.99}},{"rfm incidence":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"rfm occurrence":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"rfm regularity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"rfm rate":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"FREQUENCY (1YEAR)":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}]},"DAX_measure.customer_count":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Customer Count"}},"State":"Generated","Terms":[{"customer count":{"State":"Generated"}},{"customer amount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.727}},{"client count":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"consumer count":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"user count":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"buyer count":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"patron count":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"purchaser count":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}},{"shopper count":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.6}}]},"DAX_measure.last_purchase_all":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Last Purchase All"}},"State":"Generated","Terms":[{"last purchase all":{"State":"Generated"}},{"date":{"State":"Generated","Weight":0.7}},{"end purchase all":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"final purchase all":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"closing purchase all":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"concluding purchase all":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"finishing purchase all":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"former purchase all":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"latest purchase all":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"latter purchase all":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"past purchase all":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"remaining purchase all":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}}],"SemanticType":"Time"},"DAX_measure.last_purchase":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Last Purchase"}},"State":"Generated","Terms":[{"last purchase":{"State":"Generated"}},{"date":{"State":"Generated","Weight":0.7}},{"purchase":{"State":"Generated","Weight":0.97}},{"end purchase":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"final purchase":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"closing purchase":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"concluding purchase":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"finishing purchase":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"former purchase":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"latest purchase":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"latter purchase":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"past purchase":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"remaining purchase":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}},{"LAST PURCHACE":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}],"SemanticType":"Time"},"DAX_measure.RFM_monetary_score":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"RFM_MonetaryScore"}},"State":"Generated","Terms":[{"RFM monetary score":{"State":"Generated"}},{"RFM_MonetaryScore":{"Type":"Noun","State":"Generated","Weight":0.99}},{"rfm monetary notch":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"rfm monetary slash":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"rfm monetary groove":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"rfm monetary nick":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"rfm monetary cut":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"rfm monetary mark":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"rfm monetary total":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}},{"rfm monetary tally":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}},{"rfm monetary grade":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}},{"rfm monetary result":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.468}},{"AMOUNT SPENT":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}]},"aux_frequency":{"Definition":{"Binding":{"ConceptualEntity":"AuxFrequency"}},"State":"Generated","Terms":[{"aux frequency":{"State":"Generated"}},{"AuxFrequency":{"Type":"Noun","State":"Generated","Weight":0.99}},{"aux incidence":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"aux occurrence":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"aux regularity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"aux rate":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}}]},"aux_frequency.frequency":{"Definition":{"Binding":{"ConceptualEntity":"AuxFrequency","ConceptualProperty":"Frequency"}},"State":"Generated","Terms":[{"frequency":{"State":"Generated"}},{"incidence":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"occurrence":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"regularity":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.491}},{"rate":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.476}}]},"aux_frequency.min":{"Definition":{"Binding":{"ConceptualEntity":"AuxFrequency","ConceptualProperty":"Min"}},"State":"Generated","Terms":[{"min":{"State":"Generated"}}]},"aux_frequency.max":{"Definition":{"Binding":{"ConceptualEntity":"AuxFrequency","ConceptualProperty":"Max"}},"State":"Generated","Terms":[{"max":{"State":"Generated"}}]},"aux_recency":{"Definition":{"Binding":{"ConceptualEntity":"AuxRecency"}},"State":"Generated","Terms":[{"aux recency":{"State":"Generated"}},{"AuxRecency":{"Type":"Noun","State":"Generated","Weight":0.99}}]},"aux_recency.recency":{"Definition":{"Binding":{"ConceptualEntity":"AuxRecency","ConceptualProperty":"Recency"}},"State":"Generated","Terms":[{"recency":{"State":"Generated"}}]},"aux_recency.min":{"Definition":{"Binding":{"ConceptualEntity":"AuxRecency","ConceptualProperty":"Min"}},"State":"Generated","Terms":[{"min":{"State":"Generated"}}]},"aux_recency.max":{"Definition":{"Binding":{"ConceptualEntity":"AuxRecency","ConceptualProperty":"Max"}},"State":"Generated","Terms":[{"max":{"State":"Generated"}}]},"DAX_measure.card_orders":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Card Orders"}},"State":"Generated","Terms":[{"card orders":{"State":"Generated"}},{"card instruction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"card guideline":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"card preparation":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"card direction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.5}},{"card command":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"card tip":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"card briefing":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"card remit":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"card mission":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}},{"card directive":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.485}}]},"DAX_measure.card_avg_order_value":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Card Avg Order Value"}},"State":"Generated","Terms":[{"card avg order value":{"State":"Generated"}},{"card average order value":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"card avg order assessment":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.514}},{"card avg order worth":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.499}},{"card avg order price":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.499}},{"card avg order cost":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.499}},{"card avg order charge":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.499}},{"card avg order rate":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.499}},{"card avg order importance":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.489}},{"card avg order significance":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.489}},{"card avg order usefulness":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.489}}]},"DAX_measure.card_avg_discount":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Card Avg Discount"}},"State":"Generated","Terms":[{"card avg discount":{"State":"Generated"}},{"card average discount":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"card avg reduction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"card avg markdown":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"card avg concession":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"card avg deduction":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"card avg rebate":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}}]},"DAX_measure.card_active_customer":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Card Active Customer"}},"State":"Generated","Terms":[{"card active customer":{"State":"Generated"}},{"customer":{"State":"Generated","Weight":0.97}},{"active customer":{"State":"Generated","Weight":0.97}},{"card active client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"card active consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"card active user":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"card active buyer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"card active patron":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"card active purchaser":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"card active shopper":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"active client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"active consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}},{"active user":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.75}}]},"DAX_measure.active_customers_LY":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"# Active Customers LY"}},"State":"Generated","Terms":[{"# active customers LY":{"State":"Generated"}},{"no active customer ly":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"num active customer ly":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}},{"number active customer ly":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.599}}]},"DAX_measure.active_customers_YoY_":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Active Customers YoY %"}},"State":"Generated","Terms":[{"active customers YoY %":{"State":"Generated"}},{"active customer yoy percentage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.771}},{"active customer yoy pct":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.748}}]},"DAX_measure.new_customers":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"# New Customers"}},"State":"Generated","Terms":[{"# new customers":{"State":"Generated"}},{"no new customer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"num new customer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"number new customer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.591}},{"# new clientele":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"# new patron":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"# new client":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"# new consumer":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"# new punter":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.508}},{"# new regular":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"# new custom":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.492}},{"New Customers":{"State":"Suggested","Source":{"Type":"External","Agent":"PowerBI.VisualColumnRename"},"Weight":0.9}}]},"DAX_measure.retention_rate_":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Retention Rate %"}},"State":"Generated","Terms":[{"retention rate %":{"State":"Generated"}},{"retention rate percentage":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.762}},{"retention rate pct":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.739}}]},"DAX_measure.sales_LY":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Sales LY"}},"State":"Generated","Terms":[{"sales LY":{"State":"Generated"}},{"LY":{"State":"Generated","Weight":0.97}},{"sale ly":{"Type":"Noun","State":"Suggested","Source":{"Agent":"Thesaurus"},"Weight":0.582}}]},"DAX_measure.profit_LY":{"Definition":{"Binding":{"ConceptualEntity":"DAX Measures","ConceptualProperty":"Profit LY"}},"State":"Generated","Terms":[{"profit LY":{"State":"Generated"}},{"LY":{"State":"Generated","Weight":0.97}}]}},"Relationships":{"fct_sale_has_DAX_measure_active_customers_YoY_":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.active_customers_YoY_":{"Target":{"Entity":"DAX_measure.active_customers_YoY_"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.active_customers_YoY_"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_active_customers_YoY_"}]},"fct_sale_has_DAX_measure_active_customers_LY":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.active_customers_LY":{"Target":{"Entity":"DAX_measure.active_customers_LY"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.active_customers_LY"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have__active_customers_LY"}]},"fct_sale_has_DAX_measure_card_active_customer":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.card_active_customer":{"Target":{"Entity":"DAX_measure.card_active_customer"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.card_active_customer"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_card_active_customer"}]},"fct_sale_has_DAX_measure_card_avg_discount":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.card_avg_discount":{"Target":{"Entity":"DAX_measure.card_avg_discount"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.card_avg_discount"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_card_avg_discount"}]},"fct_sale_has_DAX_measure_card_avg_order_value":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.card_avg_order_value":{"Target":{"Entity":"DAX_measure.card_avg_order_value"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.card_avg_order_value"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_card_avg_order_value"}]},"fct_sale_has_DAX_measure_card_orders":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.card_orders":{"Target":{"Entity":"DAX_measure.card_orders"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.card_orders"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_card_orders"}]},"aux_recency_has_max":{"Binding":{"ConceptualEntity":"AuxRecency"},"State":"Generated","Roles":{"aux_recency":{"Target":{"Entity":"aux_recency"}},"aux_recency.max":{"Target":{"Entity":"aux_recency.max"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"aux_recency"},"Object":{"Role":"aux_recency.max"}},"State":"Generated","Weight":0.99,"ID":"aux_recencies_have_maxes"}]},"aux_recency_has_min":{"Binding":{"ConceptualEntity":"AuxRecency"},"State":"Generated","Roles":{"aux_recency":{"Target":{"Entity":"aux_recency"}},"aux_recency.min":{"Target":{"Entity":"aux_recency.min"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"aux_recency"},"Object":{"Role":"aux_recency.min"}},"State":"Generated","Weight":0.99,"ID":"aux_recencies_have_mins"}]},"aux_recency_has_recency":{"Binding":{"ConceptualEntity":"AuxRecency"},"State":"Generated","Roles":{"aux_recency":{"Target":{"Entity":"aux_recency"}},"aux_recency.recency":{"Target":{"Entity":"aux_recency.recency"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"aux_recency"},"Object":{"Role":"aux_recency.recency"}},"State":"Generated","Weight":0.99,"ID":"aux_recencies_have_recencies"}]},"aux_frequency_has_max":{"Binding":{"ConceptualEntity":"AuxFrequency"},"State":"Generated","Roles":{"aux_frequency":{"Target":{"Entity":"aux_frequency"}},"aux_frequency.max":{"Target":{"Entity":"aux_frequency.max"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"aux_frequency"},"Object":{"Role":"aux_frequency.max"}},"State":"Generated","Weight":0.99,"ID":"aux_frequencies_have_maxes"}]},"aux_frequency_has_min":{"Binding":{"ConceptualEntity":"AuxFrequency"},"State":"Generated","Roles":{"aux_frequency":{"Target":{"Entity":"aux_frequency"}},"aux_frequency.min":{"Target":{"Entity":"aux_frequency.min"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"aux_frequency"},"Object":{"Role":"aux_frequency.min"}},"State":"Generated","Weight":0.99,"ID":"aux_frequencies_have_mins"}]},"aux_frequency_has_frequency":{"Binding":{"ConceptualEntity":"AuxFrequency"},"State":"Generated","Roles":{"aux_frequency":{"Target":{"Entity":"aux_frequency"}},"aux_frequency.frequency":{"Target":{"Entity":"aux_frequency.frequency"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"aux_frequency"},"Object":{"Role":"aux_frequency.frequency"}},"State":"Generated","Weight":0.99,"ID":"aux_frequencies_have_frequencies"}]},"fct_sale_has_DAX_measure_RFM_monetary_score":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.RFM_monetary_score":{"Target":{"Entity":"DAX_measure.RFM_monetary_score"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.RFM_monetary_score"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_RFM_monetary_score"}]},"fct_sale_has_DAX_measure_last_purchase":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.last_purchase":{"Target":{"Entity":"DAX_measure.last_purchase"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.last_purchase"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_last_purchase"}]},"fct_sale_has_DAX_measure_last_purchase_all":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.last_purchase_all":{"Target":{"Entity":"DAX_measure.last_purchase_all"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.last_purchase_all"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_last_purchase_all"}]},"fct_sale_has_DAX_measure_customer_count":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.customer_count":{"Target":{"Entity":"DAX_measure.customer_count"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.customer_count"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_customer_count"}]},"fct_sale_has_DAX_measure_RFM_frequency":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.RFM_frequency":{"Target":{"Entity":"DAX_measure.RFM_frequency"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.RFM_frequency"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_RFM_frequency"}]},"DAX_measure_has_RFM_recency":{"Binding":{"ConceptualEntity":"DAX Measures"},"State":"Generated","Roles":{"DAX_measure":{"Target":{"Entity":"DAX_measure"}},"DAX_measure.RFM_recency":{"Target":{"Entity":"DAX_measure.RFM_recency"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"DAX_measure"},"Object":{"Role":"DAX_measure.RFM_recency"}},"State":"Generated","Weight":0.99,"ID":"DAX_measures_have_RFM_recency"}]},"fct_sale_has_DAX_measure_RFM_score":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.RFM_score":{"Target":{"Entity":"DAX_measure.RFM_score"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.RFM_score"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_RFM_score"}]},"fct_sale_has_DAX_measure_card_profit_margin":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.card_profit_margin":{"Target":{"Entity":"DAX_measure.card_profit_margin"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.card_profit_margin"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_card_profit_margin"}]},"fct_sale_has_DAX_measure_card_total_profit":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.card_total_profit":{"Target":{"Entity":"DAX_measure.card_total_profit"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.card_total_profit"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_card_total_profit"}]},"fct_sale_has_DAX_measure_card_total_sales":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.card_total_sales":{"Target":{"Entity":"DAX_measure.card_total_sales"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.card_total_sales"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_card_total_sales"}]},"dim_date_has_DAX_measure_card_total_sales":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"DAX_measure.card_total_sales":{"Target":{"Entity":"DAX_measure.card_total_sales"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"DAX_measure.card_total_sales"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_card_total_sales"}]},"fct_sale_has_DAX_measure_top_10_products_sales":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.top_10_products_sales":{"Target":{"Entity":"DAX_measure.top_10_products_sales"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.top_10_products_sales"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_top_10_products_sales"}]},"fct_sale_has_DAX_measure_top_10_products_profit":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.top_10_products_profit":{"Target":{"Entity":"DAX_measure.top_10_products_profit"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.top_10_products_profit"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_top_10_products_profit"}]},"fct_sale_has_DAX_measure_active_customers":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.active_customers":{"Target":{"Entity":"DAX_measure.active_customers"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.active_customers"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have__active_customers"}]},"fct_sale_has_DAX_measure_avg_discount_YoY_pp":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.avg_discount_YoY_pp":{"Target":{"Entity":"DAX_measure.avg_discount_YoY_pp"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.avg_discount_YoY_pp"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_avg_discount_YoY_pp"}]},"fct_sale_has_DAX_measure_profit_margin__YoY_pp":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.profit_margin__YoY_pp":{"Target":{"Entity":"DAX_measure.profit_margin__YoY_pp"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.profit_margin__YoY_pp"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_profit_margin__YoY_pp"}]},"fct_sale_has_DAX_measure_avg_ticket_YoY_":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.avg_ticket_YoY_":{"Target":{"Entity":"DAX_measure.avg_ticket_YoY_"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.avg_ticket_YoY_"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_avg_ticket_YoY_"}]},"fct_sale_has_DAX_measure_orders_YoY_":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.orders_YoY_":{"Target":{"Entity":"DAX_measure.orders_YoY_"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.orders_YoY_"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_orders_YoY_"}]},"fct_sale_has_DAX_measure_profit_YoY_":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.profit_YoY_":{"Target":{"Entity":"DAX_measure.profit_YoY_"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.profit_YoY_"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_profit_YoY_"}]},"fct_sale_has_DAX_measure_sales_YoY":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.sales_YoY":{"Target":{"Entity":"DAX_measure.sales_YoY"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.sales_YoY"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_sales_YoY"}]},"dim_date_has_DAX_measure_sales_YoY":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"DAX_measure.sales_YoY":{"Target":{"Entity":"DAX_measure.sales_YoY"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"DAX_measure.sales_YoY"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_sales_YoY"}]},"fct_sale_has_DAX_measure_avg_ticket_LY":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.avg_ticket_LY":{"Target":{"Entity":"DAX_measure.avg_ticket_LY"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.avg_ticket_LY"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_avg_ticket_LY"}]},"fct_sale_has_DAX_measure_orders_LY":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.orders_LY":{"Target":{"Entity":"DAX_measure.orders_LY"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.orders_LY"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_orders_LY"}]},"fct_sale_has_DAX_measure_weighted_avg_discount_":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.weighted_avg_discount_":{"Target":{"Entity":"DAX_measure.weighted_avg_discount_"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.weighted_avg_discount_"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_weighted_avg_discount_"}]},"fct_sale_has_DAX_measure_average_ticket":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.average_ticket":{"Target":{"Entity":"DAX_measure.average_ticket"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.average_ticket"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_average_ticket"}]},"fct_sale_has_DAX_measure_profit_margin_":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.profit_margin_":{"Target":{"Entity":"DAX_measure.profit_margin_"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.profit_margin_"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_profit_margin_"}]},"fct_sale_has_DAX_measure_orders":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.orders":{"Target":{"Entity":"DAX_measure.orders"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.orders"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have__orders"}]},"fct_sale_has_DAX_measure_total_profit":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.total_profit":{"Target":{"Entity":"DAX_measure.total_profit"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.total_profit"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_total_profit"}]},"fct_sale_has_DAX_measure_sales_amount":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.sales_amount":{"Target":{"Entity":"DAX_measure.sales_amount"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.sales_amount"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_sales_amount"}]},"fct_sale_has_load_datetime":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.load_datetime":{"Target":{"Entity":"fct_sale.load_datetime"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.load_datetime"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_load_datetimes"}]},"fct_sale_has_is_discount_anomaly":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.is_discount_anomaly":{"Target":{"Entity":"fct_sale.is_discount_anomaly"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.is_discount_anomaly"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_is_discount_anomalies"}]},"fct_sale_has_profit_margin":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.profit_margin":{"Target":{"Entity":"fct_sale.profit_margin"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.profit_margin"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_profit_margins"}]},"fct_sale_has_sale_with_discount":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.sale_with_discount":{"Target":{"Entity":"fct_sale.sale_with_discount"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.sale_with_discount"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_sale_with_discount"}]},"fct_sale_has_profit":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.profit":{"Target":{"Entity":"fct_sale.profit"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.profit"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_profits"}]},"fct_sale_has_discount":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.discount":{"Target":{"Entity":"fct_sale.discount"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.discount"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_discounts"}]},"fct_sale_has_sale":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.sale":{"Target":{"Entity":"fct_sale.sale"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.sale"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_sales"}]},"fct_sale_has_quantity":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.quantity":{"Target":{"Entity":"fct_sale.quantity"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.quantity"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_quantities"}]},"fct_sale_has_ship_mode":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.ship_mode":{"Target":{"Entity":"fct_sale.ship_mode"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.ship_mode"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_ship_modes"}]},"fct_sale_has_sk_ship_date":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.sk_ship_date":{"Target":{"Entity":"fct_sale.sk_ship_date"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.sk_ship_date"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_sk_ship_dates"}]},"fct_sale_has_order_id":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.order_id":{"Target":{"Entity":"fct_sale.order_id"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.order_id"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_order_ids"}]},"fct_sale_has_row_id":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"fct_sale.row_id":{"Target":{"Entity":"fct_sale.row_id"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"fct_sale.row_id"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_row_ids"}]},"dim_product_has_update_datetime":{"Binding":{"ConceptualEntity":"dim_product"},"State":"Generated","Roles":{"dim_product":{"Target":{"Entity":"dim_product"}},"dim_product.update_datetime":{"Target":{"Entity":"dim_product.update_datetime"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_product"},"Object":{"Role":"dim_product.update_datetime"}},"State":"Generated","Weight":0.99,"ID":"dim_products_have_update_datetimes"}]},"dim_product_has_load_datetime":{"Binding":{"ConceptualEntity":"dim_product"},"State":"Generated","Roles":{"dim_product":{"Target":{"Entity":"dim_product"}},"dim_product.load_datetime":{"Target":{"Entity":"dim_product.load_datetime"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_product"},"Object":{"Role":"dim_product.load_datetime"}},"State":"Generated","Weight":0.99,"ID":"dim_products_have_load_datetimes"}]},"dim_product_has_sub_category":{"Binding":{"ConceptualEntity":"dim_product"},"State":"Generated","Roles":{"dim_product":{"Target":{"Entity":"dim_product"}},"dim_product.sub_category":{"Target":{"Entity":"dim_product.sub_category"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_product"},"Object":{"Role":"dim_product.sub_category"}},"State":"Generated","Weight":0.99,"ID":"dim_products_have_sub_categories"}]},"dim_product_has_category":{"Binding":{"ConceptualEntity":"dim_product"},"State":"Generated","Roles":{"dim_product":{"Target":{"Entity":"dim_product"}},"dim_product.category":{"Target":{"Entity":"dim_product.category"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_product"},"Object":{"Role":"dim_product.category"}},"State":"Generated","Weight":0.99,"ID":"dim_products_have_categories"}]},"dim_product_has_product_name":{"Binding":{"ConceptualEntity":"dim_product"},"State":"Generated","Roles":{"dim_product":{"Target":{"Entity":"dim_product"}},"dim_product.product_name":{"Target":{"Entity":"dim_product.product_name"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_product"},"Object":{"Role":"dim_product.product_name"}},"State":"Generated","Weight":0.99,"ID":"dim_products_have_product_names"},{"Name":{"Subject":{"Role":"dim_product"},"Name":{"Role":"dim_product.product_name"}},"State":"Generated","Weight":0.99,"ID":"product_names_are_names_IDs_of_dim_products"}]},"dim_product_has_product_id":{"Binding":{"ConceptualEntity":"dim_product"},"State":"Generated","Roles":{"dim_product":{"Target":{"Entity":"dim_product"}},"dim_product.product_id":{"Target":{"Entity":"dim_product.product_id"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_product"},"Object":{"Role":"dim_product.product_id"}},"State":"Generated","Weight":0.99,"ID":"dim_products_have_product_ids"},{"Name":{"Subject":{"Role":"dim_product"},"Name":{"Role":"dim_product.product_id"}},"State":"Generated","Weight":0.99,"ID":"product_ids_are_names_IDs_of_dim_products"}]},"dim_product_has_sk_product":{"Binding":{"ConceptualEntity":"dim_product"},"State":"Generated","Roles":{"dim_product":{"Target":{"Entity":"dim_product"}},"dim_product.sk_product":{"Target":{"Entity":"dim_product.sk_product"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_product"},"Object":{"Role":"dim_product.sk_product"}},"State":"Generated","Weight":0.99,"ID":"dim_products_have_sk_products"}]},"dim_location_has_update_datetime":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.update_datetime":{"Target":{"Entity":"dim_location.update_datetime"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_location"},"Object":{"Role":"dim_location.update_datetime"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_have_update_datetimes"}]},"dim_location_has_load_datetime":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.load_datetime":{"Target":{"Entity":"dim_location.load_datetime"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_location"},"Object":{"Role":"dim_location.load_datetime"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_have_load_datetimes"}]},"dim_location_has_country":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.country":{"Target":{"Entity":"dim_location.country"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_location"},"Object":{"Role":"dim_location.country"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_have_countries"}]},"dim_location_has_region":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.region":{"Target":{"Entity":"dim_location.region"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_location"},"Object":{"Role":"dim_location.region"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_have_regions"}]},"dim_location_has_state":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.state":{"Target":{"Entity":"dim_location.state"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_location"},"Object":{"Role":"dim_location.state"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_have_states"}]},"dim_location_has_city":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.city":{"Target":{"Entity":"dim_location.city"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_location"},"Object":{"Role":"dim_location.city"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_have_cities"}]},"dim_location_has_postal_code":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.postal_code":{"Target":{"Entity":"dim_location.postal_code"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_location"},"Object":{"Role":"dim_location.postal_code"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_have_postal_codes"}]},"dim_location_has_sk_location":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.sk_location":{"Target":{"Entity":"dim_location.sk_location"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_location"},"Object":{"Role":"dim_location.sk_location"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_have_sk_locations"}]},"dim_date_has_is_weekend":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.is_weekend":{"Target":{"Entity":"dim_date.is_weekend"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.is_weekend"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_is_weekends"}]},"dim_date_has_week_of_year":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.week_of_year":{"Target":{"Entity":"dim_date.week_of_year"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.week_of_year"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_week_of_year"}]},"dim_date_has_day_name":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.day_name":{"Target":{"Entity":"dim_date.day_name"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.day_name"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_day_names"}]},"dim_date_has_day_of_week":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.day_of_week":{"Target":{"Entity":"dim_date.day_of_week"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.day_of_week"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_day_of_week"}]},"dim_date_has_day":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.day":{"Target":{"Entity":"dim_date.day"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.day"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_days"}]},"dim_date_has_month_name":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.month_name":{"Target":{"Entity":"dim_date.month_name"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.month_name"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_month_names"}]},"dim_date_has_month":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.month":{"Target":{"Entity":"dim_date.month"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.month"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_months"}]},"dim_date_has_quarter":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.quarter":{"Target":{"Entity":"dim_date.quarter"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.quarter"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_quarters"}]},"dim_date_has_year":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.year":{"Target":{"Entity":"dim_date.year"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.year"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_years"}]},"dim_date_has_date_value":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.date_value":{"Target":{"Entity":"dim_date.date_value"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.date_value"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_date_values"}]},"dim_date_has_sk_date":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.sk_date":{"Target":{"Entity":"dim_date.sk_date"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"dim_date.sk_date"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_sk_dates"}]},"dim_customer_has_update_datetime":{"Binding":{"ConceptualEntity":"dim_customer"},"State":"Generated","Roles":{"dim_customer":{"Target":{"Entity":"dim_customer"}},"dim_customer.update_datetime":{"Target":{"Entity":"dim_customer.update_datetime"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_customer"},"Object":{"Role":"dim_customer.update_datetime"}},"State":"Generated","Weight":0.99,"ID":"dim_customers_have_update_datetimes"}]},"dim_customer_has_load_datetime":{"Binding":{"ConceptualEntity":"dim_customer"},"State":"Generated","Roles":{"dim_customer":{"Target":{"Entity":"dim_customer"}},"dim_customer.load_datetime":{"Target":{"Entity":"dim_customer.load_datetime"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_customer"},"Object":{"Role":"dim_customer.load_datetime"}},"State":"Generated","Weight":0.99,"ID":"dim_customers_have_load_datetimes"}]},"dim_customer_has_segment":{"Binding":{"ConceptualEntity":"dim_customer"},"State":"Generated","Roles":{"dim_customer":{"Target":{"Entity":"dim_customer"}},"dim_customer.segment":{"Target":{"Entity":"dim_customer.segment"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_customer"},"Object":{"Role":"dim_customer.segment"}},"State":"Generated","Weight":0.99,"ID":"dim_customers_have_segments"}]},"dim_customer_has_customer_name":{"Binding":{"ConceptualEntity":"dim_customer"},"State":"Generated","Roles":{"dim_customer":{"Target":{"Entity":"dim_customer"}},"dim_customer.customer_name":{"Target":{"Entity":"dim_customer.customer_name"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_customer"},"Object":{"Role":"dim_customer.customer_name"}},"State":"Generated","Weight":0.99,"ID":"dim_customers_have_customer_names"},{"Name":{"Subject":{"Role":"dim_customer"},"Name":{"Role":"dim_customer.customer_name"}},"State":"Generated","Weight":0.99,"ID":"customer_names_are_names_IDs_of_dim_customers"}]},"dim_customer_has_customer_id":{"Binding":{"ConceptualEntity":"dim_customer"},"State":"Generated","Roles":{"dim_customer":{"Target":{"Entity":"dim_customer"}},"dim_customer.customer_id":{"Target":{"Entity":"dim_customer.customer_id"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_customer"},"Object":{"Role":"dim_customer.customer_id"}},"State":"Generated","Weight":0.99,"ID":"dim_customers_have_customer_ids"},{"Name":{"Subject":{"Role":"dim_customer"},"Name":{"Role":"dim_customer.customer_id"}},"State":"Generated","Weight":0.99,"ID":"customer_ids_are_names_IDs_of_dim_customers"}]},"dim_customer_has_sk_customer":{"Binding":{"ConceptualEntity":"dim_customer"},"State":"Generated","Roles":{"dim_customer":{"Target":{"Entity":"dim_customer"}},"dim_customer.sk_customer":{"Target":{"Entity":"dim_customer.sk_customer"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"dim_customer"},"Object":{"Role":"dim_customer.sk_customer"}},"State":"Generated","Weight":0.99,"ID":"dim_customers_have_sk_customers"}]},"fct_sale_in_dim_location":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"dim_location":{"Target":{"Entity":"dim_location"}}},"SemanticSlots":{"Where":{"Role":"dim_location"}},"Phrasings":[{"Preposition":{"Subject":{"Role":"fct_sale"},"Prepositions":[{"in":{"State":"Generated"}}],"Object":{"Role":"dim_location"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_are_in_dim_locations"}]},"dim_location_in_country":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.country":{"Target":{"Entity":"dim_location.country"}}},"SemanticSlots":{"Where":{"Role":"dim_location.country"}},"Phrasings":[{"Preposition":{"Subject":{"Role":"dim_location"},"Prepositions":[{"in":{"State":"Generated"}}],"Object":{"Role":"dim_location.country"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_are_in_countries"}]},"dim_location_in_region":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.region":{"Target":{"Entity":"dim_location.region"}}},"SemanticSlots":{"Where":{"Role":"dim_location.region"}},"Phrasings":[{"Preposition":{"Subject":{"Role":"dim_location"},"Prepositions":[{"in":{"State":"Generated"}}],"Object":{"Role":"dim_location.region"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_are_in_regions"}]},"dim_location_in_state":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.state":{"Target":{"Entity":"dim_location.state"}}},"SemanticSlots":{"Where":{"Role":"dim_location.state"}},"Phrasings":[{"Preposition":{"Subject":{"Role":"dim_location"},"Prepositions":[{"in":{"State":"Generated"}}],"Object":{"Role":"dim_location.state"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_are_in_states"}]},"dim_location_in_city":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.city":{"Target":{"Entity":"dim_location.city"}}},"SemanticSlots":{"Where":{"Role":"dim_location.city"}},"Phrasings":[{"Preposition":{"Subject":{"Role":"dim_location"},"Prepositions":[{"in":{"State":"Generated"}}],"Object":{"Role":"dim_location.city"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_are_in_cities"}]},"dim_location_in_postal_code":{"Binding":{"ConceptualEntity":"dim_location"},"State":"Generated","Roles":{"dim_location":{"Target":{"Entity":"dim_location"}},"dim_location.postal_code":{"Target":{"Entity":"dim_location.postal_code"}}},"SemanticSlots":{"Where":{"Role":"dim_location.postal_code"}},"Phrasings":[{"Preposition":{"Subject":{"Role":"dim_location"},"Prepositions":[{"in":{"State":"Generated"}}],"Object":{"Role":"dim_location.postal_code"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_are_in_postal_codes"}]},"dim_date_is_weekend":{"Binding":{"ConceptualEntity":"dim_date"},"State":"Generated","Roles":{"dim_date":{"Target":{"Entity":"dim_date"}},"dim_date.is_weekend":{"Target":{"Entity":"dim_date.is_weekend"}}},"Conditions":[{"Target":{"Role":"dim_date.is_weekend"},"Operator":"Equals","Value":{"Boolean":[true]}}],"Phrasings":[{"Adjective":{"Subject":{"Role":"dim_date"},"Adjectives":[{"weekend":{"State":"Generated"}}]},"State":"Generated","Weight":0.99,"ID":"some_dim_dates_are_weekend_dim_dates"}]},"fct_sale_has_DAX_measure_new_customers":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.new_customers":{"Target":{"Entity":"DAX_measure.new_customers"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.new_customers"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have__new_customers"}]},"fct_sale_has_DAX_measure_retention_rate_":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.retention_rate_":{"Target":{"Entity":"DAX_measure.retention_rate_"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.retention_rate_"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_retention_rate_"}]},"fct_sale_has_DAX_measure_sales_LY":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.sales_LY":{"Target":{"Entity":"DAX_measure.sales_LY"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.sales_LY"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_sales_LY"}]},"fct_sale_has_DAX_measure_profit_LY":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"DAX_measure.profit_LY":{"Target":{"Entity":"DAX_measure.profit_LY"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"DAX_measure.profit_LY"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_profit_LY"}]},"fct_sale_has_dim_customer":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"dim_customer":{"Target":{"Entity":"dim_customer"},"Nouns":[{"sk customer":{"State":"Generated"}}]}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"dim_customer"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_dim_customers"},{"Attribute":{"Subject":{"Role":"dim_customer"},"Object":{"Role":"fct_sale"}},"State":"Generated","Weight":0.99,"ID":"dim_customers_have_fct_sales"}]},"fct_sale_has_dim_location":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"dim_location":{"Target":{"Entity":"dim_location"},"Nouns":[{"sk location":{"State":"Generated"}}]}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"dim_location"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_dim_locations"},{"Attribute":{"Subject":{"Role":"dim_location"},"Object":{"Role":"fct_sale"}},"State":"Generated","Weight":0.99,"ID":"dim_locations_have_fct_sales"}]},"fct_sale_has_dim_product":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"dim_product":{"Target":{"Entity":"dim_product"},"Nouns":[{"sk product":{"State":"Generated"}}]}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"dim_product"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_dim_products"},{"Attribute":{"Subject":{"Role":"dim_product"},"Object":{"Role":"fct_sale"}},"State":"Generated","Weight":0.99,"ID":"dim_products_have_fct_sales"}]},"fct_sale_has_dim_date":{"Binding":{"ConceptualEntity":"fct_sales"},"State":"Generated","Roles":{"fct_sale":{"Target":{"Entity":"fct_sale"}},"dim_date":{"Target":{"Entity":"dim_date"}}},"Phrasings":[{"Attribute":{"Subject":{"Role":"fct_sale"},"Object":{"Role":"dim_date"}},"State":"Generated","Weight":0.99,"ID":"fct_sales_have_dim_dates"},{"Attribute":{"Subject":{"Role":"dim_date"},"Object":{"Role":"fct_sale"}},"State":"Generated","Weight":0.99,"ID":"dim_dates_have_fct_sales"}]}},"Agents":{"Internal":{"Version":"1.1.0"}}}
+				contentType: json
+
+		/// Renders a full HTML KPI Card.
+		/// mainType / subType : "money" | "unit" | "percent" | "float"
+		/// theme              : "dark" | "light"
+		/// positiveIsGood     : "true" | "false"
+		/// "true"  → rawSub >= 0 renders green ▲  (ex: revenue, sales)
+		/// "false" → rawSub >= 0 renders red   ▼  (ex: costs, defects)
+		function HtmlKpiCard =
+				(
+				            title          : STRING,
+				            rawMain        : NUMERIC,
+				            mainType       : STRING,
+				            rawSub         : NUMERIC,
+				            subType        : STRING,
+				            subTitle       : STRING,
+				            theme          : STRING,
+				            positiveIsGood : STRING
+				        ) =>
+				
+				        // ── Cores por tema ──────────────────────────────────────────────
+				        VAR __ColorTitle    = IF(theme = "dark", "#94a3b8", "#64748b")
+				        VAR __ColorMain     = IF(theme = "dark", "#f1f5f9", "#0f172a")
+				        VAR __ColorSubTitle = IF(theme = "dark", "#94a3b8", "#64748b")
+				        // ───────────────────────────────────────────────────────────────
+				
+				        VAR __MainValue =
+				            SWITCH(
+				                mainType,
+				                "money",
+				                    SWITCH(
+				                        TRUE(),
+				                        ABS(rawMain) >= 1000000, "$" & FORMAT(rawMain / 1000000, "#,##0.00") & "M",
+				                        ABS(rawMain) >= 1000,    "$" & FORMAT(rawMain / 1000,    "#,##0.00") & "K",
+				                                                 "$" & FORMAT(rawMain,           "#,##0.00")
+				                    ),
+				                "unit",
+				                    SWITCH(
+				                        TRUE(),
+				                        ABS(rawMain) >= 1000000, FORMAT(rawMain / 1000000, "#,##0.00") & "M",
+				                        ABS(rawMain) >= 1000,    FORMAT(rawMain / 1000,    "#,##0.00") & "K",
+				                                                 FORMAT(rawMain,           "#,##0")
+				                    ),
+				                "percent",
+				                    FORMAT(rawMain, "+0.00%;-0.00%;0%"),
+				                "float",
+				                    FORMAT(rawMain, "#,##0.00"),
+				                FORMAT(rawMain, "#,##0.00")
+				            )
+				
+				        VAR __SubFormatted =
+				            SWITCH(
+				                subType,
+				                "money",
+				                    SWITCH(
+				                        TRUE(),
+				                        ABS(rawSub) >= 1000000, "$" & FORMAT(rawSub / 1000000, "+#,##0.00;-#,##0.00") & "M",
+				                        ABS(rawSub) >= 1000,    "$" & FORMAT(rawSub / 1000,    "+#,##0.00;-#,##0.00") & "K",
+				                                                "$" & FORMAT(rawSub,           "+#,##0.00;-#,##0.00")
+				                    ),
+				                "unit",
+				                    SWITCH(
+				                        TRUE(),
+				                        ABS(rawSub) >= 1000000, FORMAT(rawSub / 1000000, "+#,##0.00;-#,##0.00") & "M",
+				                        ABS(rawSub) >= 1000,    FORMAT(rawSub / 1000,    "+#,##0.00;-#,##0.00") & "K",
+				                                                FORMAT(rawSub,           "+#,##0;-#,##0")
+				                    ),
+				                "percent",
+				                    FORMAT(rawSub, "+0.00%;-0.00%;0%"),
+				                "float",
+				                    FORMAT(rawSub, "+#,##0.00;-#,##0.00"),
+				                FORMAT(rawSub, "+#,##0.00;-#,##0.00")
+				            )
+				
+				        // ── Lógica de cor e seta ────────────────────────────────────────
+				        // __IsPositive: sinal matemático puro de rawSub
+				        VAR __IsPositive = rawSub >= 0
+				
+				        // __IsGood: combina sinal com a semântica do KPI
+				        //   positiveIsGood = "true"  → bom quando positivo
+				        //   positiveIsGood = "false" → bom quando negativo (ex: custo caindo)
+				        VAR __IsGood =
+				            IF(
+				                positiveIsGood = "true",
+				                __IsPositive,
+				                NOT __IsPositive
+				            )
+				
+				        VAR __ArrowColor = IF(__IsGood, "#22c55e", "#ef4444")
+				        VAR __Arrow      = IF(__IsPositive, "▲", "▼")
+				        // ───────────────────────────────────────────────────────────────
+				
+				        VAR __HTML =
+				        "<div style='font-family:Segoe UI,sans-serif;padding:20px 24px;background:transparent;display:flex;flex-direction:column;gap:4px;'>
+				            <span style='font-size:14px;font-weight:600;STRING-transform:uppercase;letter-spacing:0.3em;color:" & __ColorTitle & ";'>"
+				                & title &
+				            "</span>
+				            <span style='font-size:32px;font-weight:700;color:" & __ColorMain & ";line-height:1.1;'>"
+				                & __MainValue &
+				            "</span>
+				            <div style='display:flex;align-items:center;gap:4px;margin-top:4px;'>
+				                <span style='font-size:15px;font-weight:700;color:" & __ArrowColor & ";'>"
+				                    & __Arrow & " " & __SubFormatted &
+				                "</span>
+				                <span style='font-size:12px;color:" & __ColorSubTitle & ";'>" & subTitle & "</span>
+				            </div>
+				        </div>"
+				
+				        RETURN __HTML
+			lineageTag: 65c72587-3925-4c61-bd6b-294f13c5a02c
+
+		annotation __PBI_TimeIntelligenceEnabled = 0
+
+		annotation PBI_QueryOrder = ["dim_customer","dim_date","dim_location","dim_product","fct_sales"]
+
+		annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop","DaxQueryView_Desktop"]
+

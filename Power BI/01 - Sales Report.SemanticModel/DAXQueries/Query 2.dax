@@ -1,0 +1,8 @@
+EVALUATE
+ADDCOLUMNS(
+	dim_customer,
+	"@Recency",
+	[RFM_Recency],
+	"@Frequency",
+	[RFM_Frequency]
+)

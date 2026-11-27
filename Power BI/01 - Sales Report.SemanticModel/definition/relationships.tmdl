@@ -1,0 +1,21 @@
+relationship AutoDetected_9570eaa9-7075-435c-9ee6-09c8b43573f6
+	fromColumn: fct_sales.sk_customer
+	toColumn: dim_customer.sk_customer
+
+relationship AutoDetected_908fee2e-8641-4aa5-b748-b2a9cfe9d6b0
+	fromColumn: fct_sales.sk_location
+	toColumn: dim_location.sk_location
+
+relationship AutoDetected_72437f3b-eec1-4b99-a26c-03b48d5e37f2
+	fromColumn: fct_sales.sk_product
+	toColumn: dim_product.sk_product
+
+relationship 07645e62-48bf-a3eb-b7e2-49eb50743b87
+	fromColumn: fct_sales.sk_order_date
+	toColumn: dim_date.sk_date
+
+relationship fe13d6e2-c8f7-4ee6-a320-48b4a8c8c6a4
+	isActive: false
+	fromColumn: fct_sales.sk_ship_date
+	toColumn: dim_date.sk_date
+

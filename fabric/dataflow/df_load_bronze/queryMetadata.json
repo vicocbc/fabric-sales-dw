@@ -1,0 +1,23 @@
+{
+  "formatVersion": "202502",
+  "name": "df_load_bronze",
+  "computeEngineSettings": {},
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "RAW_SALES": {
+      "queryId": "3f1c2a7e-6b84-4d0e-9a51-2c7d8e4b9f10",
+      "queryName": "RAW_SALES",
+      "loadEnabled": true
+    },
+    "RAW_SALES_DataDestination": {
+      "queryId": "8a2e5d61-0c3b-4f7a-b9e4-71d6c5a2f803",
+      "queryName": "RAW_SALES_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "fastCombine": false,
+  "allowNativeQueries": true,
+  "skipAutomaticTypeAndHeaderDetection": false
+}

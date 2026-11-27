@@ -1,0 +1,49 @@
+table AuxFrequency
+	lineageTag: df5443fd-3a93-47ea-9c20-7e48a878b651
+
+	column Frequency
+		formatString: 0
+		lineageTag: 263de316-aff7-4d01-bf80-f72154cbb422
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Frequency]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Min
+		formatString: 0
+		lineageTag: 70ee509e-a417-480f-9e7c-ac1ccfafd36a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Min]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max
+		formatString: 0
+		lineageTag: db51320f-99f2-4309-9941-848d1f7683ad
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Max]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AuxFrequency = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Frequency", INTEGER,
+				    "Min", INTEGER,
+				    "Max", INTEGER,
+				    {
+				        { 5, 16, 9999999 },
+				        { 4, 11, 15 },
+				        { 3, 6, 10 },
+				        { 2,  2, 5 },
+				        { 1,  0,  1 }
+				    }
+				)
+
+	annotation PBI_Id = 48860c30855149b5b29b51e501e94ab5
+

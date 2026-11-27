@@ -1,0 +1,49 @@
+table AuxRecency
+	lineageTag: ca51d94f-f87d-4738-b037-048e7391c0cc
+
+	column Recency
+		formatString: 0
+		lineageTag: 55800f66-3ef7-4d32-a17d-48ba5e55c45d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Recency]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Min
+		formatString: 0
+		lineageTag: 653843d9-fd6c-471a-9d71-981158767a55
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Min]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max
+		formatString: 0
+		lineageTag: d6e6a539-11b5-43c5-bc52-f999573f298d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Max]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AuxRecency = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Recency", INTEGER,
+				    "Min", INTEGER,
+				    "Max", INTEGER,
+				    {
+				        { 5,  0,   70 },
+				        { 4,  71,  140 },
+				        { 3, 141,  210 },
+				        { 2, 211,  270 },
+				        { 1, 271, 999999 }
+				    }
+				)
+
+	annotation PBI_Id = 02e5b2b929c5436c9e812920a6b364dd
+

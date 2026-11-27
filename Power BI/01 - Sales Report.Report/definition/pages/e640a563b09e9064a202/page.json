@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e640a563b09e9064a202",
+  "displayName": "Commercial Performance",
+  "displayOption": "FitToPage",
+  "height": 1000,
+  "width": 2000,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'page-1.svg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "page-1641837074853166.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "d4cb36de7876da37da4d",
+      "target": "7b78e14123fdf46c8759",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d4cb36de7876da37da4d",
+      "target": "e37e29940bf9d9d8d0e7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e37e29940bf9d9d8d0e7",
+      "target": "7b78e14123fdf46c8759",
+      "type": "DataFilter"
+    }
+  ]
+}

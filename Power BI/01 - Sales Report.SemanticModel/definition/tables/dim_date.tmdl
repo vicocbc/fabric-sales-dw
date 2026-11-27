@@ -1,0 +1,124 @@
+table dim_date
+	lineageTag: 5f760e03-6de6-4633-9269-901405598cf6
+	dataCategory: Time
+
+	column sk_date
+		dataType: int64
+		formatString: 0
+		lineageTag: 4194df1a-71c1-49d2-9d30-18f70f7196ec
+		summarizeBy: none
+		sourceColumn: sk_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_value
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 2fd9c818-d9a0-49c1-9735-98db207a0c6d
+		summarizeBy: none
+		sourceColumn: date_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: e3513cd4-7782-4be1-aa53-674c709afa33
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b380f5e-3327-4b12-b242-f8584ec8988a
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 878ee8e9-a4a9-445c-9fe3-c10e17dc4e35
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: b8e1640a-565e-4c8c-b96d-7eceeb530a13
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: a5baec36-9f3e-4dc2-894a-4dbcc896a8f0
+		summarizeBy: none
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: bf6230c2-47df-4a53-a809-10f9c78bcfd4
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: c377fead-b1b4-4d5e-97c0-7eafad9a5816
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dc45a95-87eb-438b-93d3-622eb64ea93b
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: feb59b25-e7d3-4429-92dd-5f2a2339bcf0
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("64vzk65xt5oezmzkfxer3euvh4-snmvovnktxkufok7kmdcwkwzba.datawarehouse.fabric.microsoft.com"),
+				    DW_Sales = Source{[Name="DW_Sales"]}[Data],
+				    gold_dim_date = DW_Sales{[Schema="gold",Item="dim_date"]}[Data]
+				in
+				    gold_dim_date
+

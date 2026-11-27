@@ -1,0 +1,74 @@
+table dim_product
+	lineageTag: 2e87c236-4bdd-4c13-941f-b91fc9877d70
+
+	column sk_product
+		dataType: int64
+		formatString: 0
+		lineageTag: cd5b25a2-b752-4850-8be8-2ecc3533ef69
+		summarizeBy: none
+		sourceColumn: sk_product
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: d5867015-5d43-4695-bccf-7a5ef23c5ce1
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 8c8cc717-0f76-4b13-860d-5db62cd73ac9
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 2574fcec-1287-4665-bafa-d412c7fb3abe
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category
+		dataType: string
+		lineageTag: 1ee70e4d-ca42-493d-a6af-b75a4f20f59a
+		summarizeBy: none
+		sourceColumn: sub_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b32bb5e6-e6d1-45bc-9b67-bf7a669302f8
+		summarizeBy: none
+		sourceColumn: load_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column update_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 29488639-5186-405b-8d6b-a23d03cb0c7d
+		summarizeBy: none
+		sourceColumn: update_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("64vzk65xt5oezmzkfxer3euvh4-snmvovnktxkufok7kmdcwkwzba.datawarehouse.fabric.microsoft.com"),
+				    DW_Sales = Source{[Name="DW_Sales"]}[Data],
+				    gold_dim_product = DW_Sales{[Schema="gold",Item="dim_product"]}[Data]
+				in
+				    gold_dim_product
+
+	annotation PBI_ResultType = Table
+

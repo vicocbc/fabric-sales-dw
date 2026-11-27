@@ -1,0 +1,17 @@
+# Source data is not stored in the repository
+*.csv
+
+# Local tooling
+.mcp.json
+
+# Working files
+report.docx
+Supporting Materials/02 - DW_Sales_Code_Reference.docx
+~$*
+
+# Power BI local caches (also in Power BI/.gitignore)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Screenshots live in docs/img
+Supporting Materials/*.png
